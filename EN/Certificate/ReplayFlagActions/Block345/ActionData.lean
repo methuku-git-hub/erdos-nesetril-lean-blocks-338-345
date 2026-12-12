@@ -1,0 +1,28 @@
+module
+
+public import EN.Certificate.ReplayGluingRows.Block345.Flags
+public import EN.Certificate.ReplayFlagActions
+public import EN.Certificate.ReplayFinSlices
+
+@[expose] public section
+
+namespace EN.Certificate.ReplayFlagActions.Block345
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+open EN.Certificate.ReplayGluingRows.Block345
+
+def action0Witness : ReplayPermutation :=
+  ⟨#[0, 2, 1, 4, 3], #[0, 2, 1, 4, 3]⟩
+
+def action0Perm : Equiv.Perm (Fin root.size) := replayRootPerm _ action0Witness (by decide +kernel)
+
+def action0Images : Array ℕ := #[1, 0, 3, 2, 4, 6, 5, 9, 10, 7, 8, 13, 14, 11, 12, 15, 16, 17, 20, 21, 18, 19, 48, 49, 46, 47, 52, 53, 50, 51, 54, 55, 58, 59, 60, 56, 57, 62, 61, 64, 63, 65, 66, 68, 69, 67, 24, 25, 22, 23, 28, 29, 26, 27, 30, 31, 35, 36, 32, 33, 34, 38, 37, 40, 39, 41, 42, 45, 43, 44, 71, 70, 73, 72, 74, 77, 78, 75, 76, 80, 79, 82, 81, 83, 84, 87, 88, 85, 86, 174, 175, 172, 173, 178, 179, 176, 177, 180, 181, 184, 185, 182, 183, 186, 188, 187, 190, 189, 191, 192, 194, 193, 195, 216, 215, 218, 217, 219, 221, 222, 220, 223, 225, 224, 227, 226, 228, 229, 231, 232, 230, 233, 197, 196, 199, 198, 200, 203, 201, 202, 204, 206, 205, 208, 207, 209, 210, 213, 211, 212, 214, 235, 234, 237, 236, 238, 241, 242, 239, 240, 243, 245, 244, 247, 246, 248, 249, 252, 253, 250, 251, 254, 91, 92, 89, 90, 95, 96, 93, 94, 97, 98, 101, 102, 99, 100, 103, 105, 104, 107, 106, 108, 109, 111, 110, 112, 133, 132, 135, 134, 136, 138, 139, 137, 140, 142, 141, 144, 143, 145, 146, 148, 149, 147, 150, 114, 113, 116, 115, 117, 120, 118, 119, 121, 123, 122, 125, 124, 126, 127, 130, 128, 129, 131, 152, 151, 154, 153, 155, 158, 159, 156, 157, 160, 162, 161, 164, 163, 165, 166, 169, 170, 167, 168, 171, 256, 255, 258, 257, 259, 261, 260, 263, 262, 265, 264, 267, 266, 268, 269, 271, 270, 273, 272, 296, 295, 298, 297, 299, 301, 302, 300, 304, 303, 306, 305, 308, 307, 309, 310, 312, 313, 311, 315, 314, 275, 274, 277, 276, 278, 281, 279, 280, 283, 282, 285, 284, 287, 286, 288, 289, 292, 290, 291, 294, 293, 317, 316, 319, 318, 320, 323, 324, 321, 322, 326, 325, 328, 327, 330, 329, 331, 332, 335, 336, 333, 334, 338, 337]
+
+abbrev action0Check (i : Fin block.flags.size) : Prop :=
+  flagRootMoveOK root action0Perm block.flags[i.val]
+    block.flags[(replayFinImage action0Images i).val] (flagsPresent i)
+    (flagsPresent (replayFinImage action0Images i)) = true
+
+end EN.Certificate.ReplayFlagActions.Block345
