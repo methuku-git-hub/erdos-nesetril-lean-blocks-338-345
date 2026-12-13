@@ -1,0 +1,41 @@
+name: Prepare shared Lean length proofs
+on:
+  push:
+    branches: [prepare-length-reuse-20261213]
+    paths: ['length-build/runner.py', '.github/workflows/prepare-length-reuse.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    if: github.repository == 'methuku-git-hub/erdos-nesetril-lean-blocks-338-345'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the generator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the digest and reuse each length proof within its own file
+        run: |
+          set -euo pipefail
+          cp length-build/runner.py "$RUNNER_TEMP/share-lengths.py"
+          test "$(git rev-parse HEAD^)" = "7212f57b5aff96094849716fa2525f30d74cd662"
+          git switch --detach 7212f57b5aff96094849716fa2525f30d74cd662
+          python3 -I "$RUNNER_TEMP/share-lengths.py" . ab6eca3359ac0d23eb82a7e344b9403afe38463d15ee52e6283897e5fd835474 --write
+          git add -u -- ENReplay/Coefficients
+          test "$(git diff --cached --name-only | wc -l)" -eq 174
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Reuse proofs of identical list lengths within generated merge modules'
+          test "$(git rev-parse HEAD^)" = "7212f57b5aff96094849716fa2525f30d74cd662"
+      - name: Publish a new candidate branch in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          origin=$(git remote get-url origin)
+          test "${origin%.git}" = "https://github.com/$GITHUB_REPOSITORY"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/palomar-length-reuse-20261213
+          git rev-parse HEAD
