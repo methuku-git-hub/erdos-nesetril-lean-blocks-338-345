@@ -101,16 +101,14 @@ private theorem leftWindow :
   simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0014.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
     replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0014Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0014Slice001.rows ++ EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0014Slice002.rows) ([]) 512 313 222 hbefore hpage
 
-private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice000.rows.length = 512 := by decide +kernel
-private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice001.rows.length = 425 := by decide +kernel
 
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015.rows.drop 927).take 10) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice001.rows).drop 415).take 10 := by
   have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength0]
+    simp only [List.length_append, Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Block342UpperMerge04Part0007Slice002.rightWindowLength0]
   have hpage : 415 + 10 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength1] <;> decide
+    simp only [List.length_append, Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Block342UpperMerge04Part0007Slice002.rightWindowLength1] <;> decide
   simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
     replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge03Part0015Slice001.rows) ([]) 512 415 10 hbefore hpage
 
