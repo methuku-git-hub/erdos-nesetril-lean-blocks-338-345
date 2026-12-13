@@ -22,7 +22,9 @@ abbrev RouteRow020Check (j : Fin 319) : Prop :=
 theorem RouteRow020OK : ∀ j : Fin 319, RouteRow020Check j :=
   Scan338_345.checkRow (w := 319) RouteRow020 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (20, 20 + j)) (by decide +kernel) (by decide +kernel)
+    (20, 20 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -37,7 +39,9 @@ abbrev RouteRow021Check (j : Fin 318) : Prop :=
 theorem RouteRow021OK : ∀ j : Fin 318, RouteRow021Check j :=
   Scan338_345.checkRow (w := 318) RouteRow021 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (21, 21 + j)) (by decide +kernel) (by decide +kernel)
+    (21, 21 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -52,7 +56,9 @@ abbrev RouteRow022Check (j : Fin 317) : Prop :=
 theorem RouteRow022OK : ∀ j : Fin 317, RouteRow022Check j :=
   Scan338_345.checkRow (w := 317) RouteRow022 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (22, 22 + j)) (by decide +kernel) (by decide +kernel)
+    (22, 22 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -67,7 +73,9 @@ abbrev RouteRow023Check (j : Fin 316) : Prop :=
 theorem RouteRow023OK : ∀ j : Fin 316, RouteRow023Check j :=
   Scan338_345.checkRow (w := 316) RouteRow023 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (23, 23 + j)) (by decide +kernel) (by decide +kernel)
+    (23, 23 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -93,7 +101,9 @@ abbrev RouteRow024Check (j : Fin 315) : Prop :=
 theorem RouteRow024OK : ∀ j : Fin 315, RouteRow024Check j :=
   Scan338_345.checkRow (w := 315) RouteRow024 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (24, 24 + j)) (by decide +kernel) (by decide +kernel)
+    (24, 24 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -108,7 +118,9 @@ abbrev RouteRow025Check (j : Fin 314) : Prop :=
 theorem RouteRow025OK : ∀ j : Fin 314, RouteRow025Check j :=
   Scan338_345.checkRow (w := 314) RouteRow025 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (25, 25 + j)) (by decide +kernel) (by decide +kernel)
+    (25, 25 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -123,7 +135,9 @@ abbrev RouteRow026Check (j : Fin 313) : Prop :=
 theorem RouteRow026OK : ∀ j : Fin 313, RouteRow026Check j :=
   Scan338_345.checkRow (w := 313) RouteRow026 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (26, 26 + j)) (by decide +kernel) (by decide +kernel)
+    (26, 26 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -138,7 +152,9 @@ abbrev RouteRow027Check (j : Fin 312) : Prop :=
 theorem RouteRow027OK : ∀ j : Fin 312, RouteRow027Check j :=
   Scan338_345.checkRow (w := 312) RouteRow027 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (27, 27 + j)) (by decide +kernel) (by decide +kernel)
+    (27, 27 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -164,7 +180,9 @@ abbrev RouteRow028Check (j : Fin 311) : Prop :=
 theorem RouteRow028OK : ∀ j : Fin 311, RouteRow028Check j :=
   Scan338_345.checkRow (w := 311) RouteRow028 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (28, 28 + j)) (by decide +kernel) (by decide +kernel)
+    (28, 28 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -179,7 +197,9 @@ abbrev RouteRow029Check (j : Fin 310) : Prop :=
 theorem RouteRow029OK : ∀ j : Fin 310, RouteRow029Check j :=
   Scan338_345.checkRow (w := 310) RouteRow029 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (29, 29 + j)) (by decide +kernel) (by decide +kernel)
+    (29, 29 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -194,7 +214,9 @@ abbrev RouteRow030Check (j : Fin 309) : Prop :=
 theorem RouteRow030OK : ∀ j : Fin 309, RouteRow030Check j :=
   Scan338_345.checkRow (w := 309) RouteRow030 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (30, 30 + j)) (by decide +kernel) (by decide +kernel)
+    (30, 30 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -209,7 +231,9 @@ abbrev RouteRow031Check (j : Fin 308) : Prop :=
 theorem RouteRow031OK : ∀ j : Fin 308, RouteRow031Check j :=
   Scan338_345.checkRow (w := 308) RouteRow031 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (31, 31 + j)) (by decide +kernel) (by decide +kernel)
+    (31, 31 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -235,7 +259,9 @@ abbrev RouteRow032Check (j : Fin 307) : Prop :=
 theorem RouteRow032OK : ∀ j : Fin 307, RouteRow032Check j :=
   Scan338_345.checkRow (w := 307) RouteRow032 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (32, 32 + j)) (by decide +kernel) (by decide +kernel)
+    (32, 32 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -250,7 +276,9 @@ abbrev RouteRow033Check (j : Fin 306) : Prop :=
 theorem RouteRow033OK : ∀ j : Fin 306, RouteRow033Check j :=
   Scan338_345.checkRow (w := 306) RouteRow033 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (33, 33 + j)) (by decide +kernel) (by decide +kernel)
+    (33, 33 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -265,7 +293,9 @@ abbrev RouteRow034Check (j : Fin 305) : Prop :=
 theorem RouteRow034OK : ∀ j : Fin 305, RouteRow034Check j :=
   Scan338_345.checkRow (w := 305) RouteRow034 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (34, 34 + j)) (by decide +kernel) (by decide +kernel)
+    (34, 34 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -280,7 +310,9 @@ abbrev RouteRow035Check (j : Fin 304) : Prop :=
 theorem RouteRow035OK : ∀ j : Fin 304, RouteRow035Check j :=
   Scan338_345.checkRow (w := 304) RouteRow035 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (35, 35 + j)) (by decide +kernel) (by decide +kernel)
+    (35, 35 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -306,7 +338,9 @@ abbrev RouteRow036Check (j : Fin 303) : Prop :=
 theorem RouteRow036OK : ∀ j : Fin 303, RouteRow036Check j :=
   Scan338_345.checkRow (w := 303) RouteRow036 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (36, 36 + j)) (by decide +kernel) (by decide +kernel)
+    (36, 36 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -321,7 +355,9 @@ abbrev RouteRow037Check (j : Fin 302) : Prop :=
 theorem RouteRow037OK : ∀ j : Fin 302, RouteRow037Check j :=
   Scan338_345.checkRow (w := 302) RouteRow037 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (37, 37 + j)) (by decide +kernel) (by decide +kernel)
+    (37, 37 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -336,7 +372,9 @@ abbrev RouteRow038Check (j : Fin 301) : Prop :=
 theorem RouteRow038OK : ∀ j : Fin 301, RouteRow038Check j :=
   Scan338_345.checkRow (w := 301) RouteRow038 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (38, 38 + j)) (by decide +kernel) (by decide +kernel)
+    (38, 38 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
@@ -351,7 +389,9 @@ abbrev RouteRow039Check (j : Fin 300) : Prop :=
 theorem RouteRow039OK : ∀ j : Fin 300, RouteRow039Check j :=
   Scan338_345.checkRow (w := 300) RouteRow039 (fun j route =>
     numericPackedRouteOK 339 9 32 packedImages numericPages fallbackCoordinates route
-    (39, 39 + j)) (by decide +kernel) (by decide +kernel)
+    (39, 39 + j)) (by decide +kernel) (by
+      simp only [numericPackedRouteOK, coordinateLookup_eq]
+      decide +kernel)
 
 
 
