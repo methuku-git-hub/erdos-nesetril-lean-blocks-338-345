@@ -1,4 +1,6 @@
 module
+meta import ENReplay.KernelRfl
+public import EN.Certificate.ReplayRepresentativeBuilders
 public import EN.Certificate.ReplayFlagActions.Block345.Actions
 public import EN.Certificate.ReplayFlagActions.Block345.Targets
 public import EN.Certificate.ReplayGluingMaskMoves
@@ -29,549 +31,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22112 : List PatternKey := [⟨6, 2015, 0, 2, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22112 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11269, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)]
-
-theorem rep22112 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 172) =
-    some keys22112 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 172) (flagsPresent _)
-      (flagsPresent _) witnesses22112 keys22112 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22112 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 172), keys22112, rep22112⟩
-
-noncomputable def keys22113 : List PatternKey := [⟨7, 59063, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22113 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34866, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39275, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22113 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 173) =
-    some keys22113 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 173) (flagsPresent _)
-      (flagsPresent _) witnesses22113 keys22113 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 172)
+    [(EN.Certificate.SharedKeys.v11269, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)] (by checked_rfl)
 
 noncomputable def representative22113 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 173), keys22113, rep22113⟩
-
-noncomputable def keys22114 : List PatternKey := [⟨6, 2015, 2, 3, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22114 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11348, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22114 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 174) =
-    some keys22114 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 174) (flagsPresent _)
-      (flagsPresent _) witnesses22114 keys22114 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 173)
+    [(EN.Certificate.SharedKeys.v34866, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39275, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22114 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 174), keys22114, rep22114⟩
-
-noncomputable def keys22115 : List PatternKey := [⟨7, 59063, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22115 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34885, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39274, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22115 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 175) =
-    some keys22115 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 175) (flagsPresent _)
-      (flagsPresent _) witnesses22115 keys22115 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 174)
+    [(EN.Certificate.SharedKeys.v11348, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22115 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 175), keys22115, rep22115⟩
-
-noncomputable def keys22116 : List PatternKey := [⟨6, 2015, 1, 2, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22116 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11308, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)]
-
-theorem rep22116 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 176) =
-    some keys22116 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 176) (flagsPresent _)
-      (flagsPresent _) witnesses22116 keys22116 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 175)
+    [(EN.Certificate.SharedKeys.v34885, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39274, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22116 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 176), keys22116, rep22116⟩
-
-noncomputable def keys22117 : List PatternKey := [⟨7, 59063, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22117 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34873, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39276, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22117 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 177) =
-    some keys22117 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 177) (flagsPresent _)
-      (flagsPresent _) witnesses22117 keys22117 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 176)
+    [(EN.Certificate.SharedKeys.v11308, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)] (by checked_rfl)
 
 noncomputable def representative22117 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 177), keys22117, rep22117⟩
-
-noncomputable def keys22118 : List PatternKey := [⟨6, 2015, 2, 4, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22118 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11354, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)]
-
-theorem rep22118 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 178) =
-    some keys22118 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 178) (flagsPresent _)
-      (flagsPresent _) witnesses22118 keys22118 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 177)
+    [(EN.Certificate.SharedKeys.v34873, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39276, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22118 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 178), keys22118, rep22118⟩
-
-noncomputable def keys22119 : List PatternKey := [⟨7, 59063, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22119 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34879, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39271, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22119 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 179) =
-    some keys22119 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 179) (flagsPresent _)
-      (flagsPresent _) witnesses22119 keys22119 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 178)
+    [(EN.Certificate.SharedKeys.v11354, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)] (by checked_rfl)
 
 noncomputable def representative22119 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 179), keys22119, rep22119⟩
-
-noncomputable def keys22120 : List PatternKey := [⟨6, 2015, 2, 7, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22120 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11368, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)]
-
-theorem rep22120 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 180) =
-    some keys22120 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 180) (flagsPresent _)
-      (flagsPresent _) witnesses22120 keys22120 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 179)
+    [(EN.Certificate.SharedKeys.v34879, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39271, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22120 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 180), keys22120, rep22120⟩
-
-noncomputable def keys22121 : List PatternKey := [⟨7, 59063, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22121 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34888, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39277, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22121 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 181) =
-    some keys22121 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 181) (flagsPresent _)
-      (flagsPresent _) witnesses22121 keys22121 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 180)
+    [(EN.Certificate.SharedKeys.v11368, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)] (by checked_rfl)
 
 noncomputable def representative22121 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 181), keys22121, rep22121⟩
-
-noncomputable def keys22122 : List PatternKey := [⟨6, 2015, 2, 8, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22122 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11375, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)]
-
-theorem rep22122 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 182) =
-    some keys22122 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 182) (flagsPresent _)
-      (flagsPresent _) witnesses22122 keys22122 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 181)
+    [(EN.Certificate.SharedKeys.v34888, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39277, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22122 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 182), keys22122, rep22122⟩
-
-noncomputable def keys22123 : List PatternKey := [⟨7, 59063, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22123 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34886, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39272, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22123 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 183) =
-    some keys22123 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 183) (flagsPresent _)
-      (flagsPresent _) witnesses22123 keys22123 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 182)
+    [(EN.Certificate.SharedKeys.v11375, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)] (by checked_rfl)
 
 noncomputable def representative22123 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 183), keys22123, rep22123⟩
-
-noncomputable def keys22124 : List PatternKey := [⟨6, 2015, 2, 10, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22124 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11389, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)]
-
-theorem rep22124 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 184) =
-    some keys22124 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 184) (flagsPresent _)
-      (flagsPresent _) witnesses22124 keys22124 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 183)
+    [(EN.Certificate.SharedKeys.v34886, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39272, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22124 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 184), keys22124, rep22124⟩
-
-noncomputable def keys22125 : List PatternKey := [⟨7, 59063, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22125 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34890, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39278, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22125 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 185) =
-    some keys22125 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 185) (flagsPresent _)
-      (flagsPresent _) witnesses22125 keys22125 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 184)
+    [(EN.Certificate.SharedKeys.v11389, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove23)] (by checked_rfl)
 
 noncomputable def representative22125 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 185), keys22125, rep22125⟩
-
-noncomputable def keys22126 : List PatternKey := [⟨7, 59063, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22126 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34891, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39273, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22126 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 186) =
-    some keys22126 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 186) (flagsPresent _)
-      (flagsPresent _) witnesses22126 keys22126 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 185)
+    [(EN.Certificate.SharedKeys.v34890, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39278, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22126 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 186), keys22126, rep22126⟩
-
-noncomputable def keys22127 : List PatternKey := [⟨7, 59071, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22127 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35091, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41463, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22127 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 187) =
-    some keys22127 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 187) (flagsPresent _)
-      (flagsPresent _) witnesses22127 keys22127 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 186)
+    [(EN.Certificate.SharedKeys.v34891, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove337), (EN.Certificate.SharedKeys.v39273, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22127 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 187), keys22127, rep22127⟩
-
-noncomputable def keys22128 : List PatternKey := [⟨7, 59071, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22128 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35118, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41462, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)]
-
-theorem rep22128 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 188) =
-    some keys22128 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 188) (flagsPresent _)
-      (flagsPresent _) witnesses22128 keys22128 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 187)
+    [(EN.Certificate.SharedKeys.v35091, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41463, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22128 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 188), keys22128, rep22128⟩
-
-noncomputable def keys22129 : List PatternKey := [⟨7, 59071, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22129 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35099, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41464, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)]
-
-theorem rep22129 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 189) =
-    some keys22129 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 189) (flagsPresent _)
-      (flagsPresent _) witnesses22129 keys22129 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 188)
+    [(EN.Certificate.SharedKeys.v35118, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41462, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)] (by checked_rfl)
 
 noncomputable def representative22129 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 189), keys22129, rep22129⟩
-
-noncomputable def keys22130 : List PatternKey := [⟨7, 59071, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22130 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35106, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41462, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)]
-
-theorem rep22130 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 190) =
-    some keys22130 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 190) (flagsPresent _)
-      (flagsPresent _) witnesses22130 keys22130 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 189)
+    [(EN.Certificate.SharedKeys.v35099, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41464, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)] (by checked_rfl)
 
 noncomputable def representative22130 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 190), keys22130, rep22130⟩
-
-noncomputable def keys22131 : List PatternKey := [⟨7, 59071, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22131 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35112, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41464, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)]
-
-theorem rep22131 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 191) =
-    some keys22131 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 191) (flagsPresent _)
-      (flagsPresent _) witnesses22131 keys22131 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 190)
+    [(EN.Certificate.SharedKeys.v35106, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41462, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)] (by checked_rfl)
 
 noncomputable def representative22131 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 191), keys22131, rep22131⟩
-
-noncomputable def keys22132 : List PatternKey := [⟨7, 59071, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22132 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35121, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41467, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)]
-
-theorem rep22132 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 192) =
-    some keys22132 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 192) (flagsPresent _)
-      (flagsPresent _) witnesses22132 keys22132 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 191)
+    [(EN.Certificate.SharedKeys.v35112, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41464, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)] (by checked_rfl)
 
 noncomputable def representative22132 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 192), keys22132, rep22132⟩
-
-noncomputable def keys22133 : List PatternKey := [⟨7, 59071, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22133 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35119, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41467, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)]
-
-theorem rep22133 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 193) =
-    some keys22133 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 193) (flagsPresent _)
-      (flagsPresent _) witnesses22133 keys22133 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 192)
+    [(EN.Certificate.SharedKeys.v35121, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41467, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)] (by checked_rfl)
 
 noncomputable def representative22133 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 193), keys22133, rep22133⟩
-
-noncomputable def keys22134 : List PatternKey := [⟨7, 59071, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22134 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35123, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41468, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)]
-
-theorem rep22134 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 194) =
-    some keys22134 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 194) (flagsPresent _)
-      (flagsPresent _) witnesses22134 keys22134 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 193)
+    [(EN.Certificate.SharedKeys.v35119, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41467, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)] (by checked_rfl)
 
 noncomputable def representative22134 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 194), keys22134, rep22134⟩
-
-noncomputable def keys22135 : List PatternKey := [⟨7, 59071, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22135 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35124, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41468, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)]
-
-theorem rep22135 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 195) =
-    some keys22135 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 195) (flagsPresent _)
-      (flagsPresent _) witnesses22135 keys22135 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 194)
+    [(EN.Certificate.SharedKeys.v35123, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41468, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)] (by checked_rfl)
 
 noncomputable def representative22135 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 195), keys22135, rep22135⟩
-
-noncomputable def keys22136 : List PatternKey := [⟨7, 59133, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22136 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35298, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41590, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22136 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 196) =
-    some keys22136 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 196) (flagsPresent _)
-      (flagsPresent _) witnesses22136 keys22136 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 195)
+    [(EN.Certificate.SharedKeys.v35124, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove340), (EN.Certificate.SharedKeys.v41468, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)] (by checked_rfl)
 
 noncomputable def representative22136 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 196), keys22136, rep22136⟩
-
-noncomputable def keys22137 : List PatternKey := [⟨7, 59133, 9, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22137 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35335, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41608, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22137 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 197) =
-    some keys22137 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 197) (flagsPresent _)
-      (flagsPresent _) witnesses22137 keys22137 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 196)
+    [(EN.Certificate.SharedKeys.v35298, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41590, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22137 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 197), keys22137, rep22137⟩
-
-noncomputable def keys22138 : List PatternKey := [⟨7, 59133, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22138 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35327, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41596, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22138 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 198) =
-    some keys22138 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 198) (flagsPresent _)
-      (flagsPresent _) witnesses22138 keys22138 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 197)
+    [(EN.Certificate.SharedKeys.v35335, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41608, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22138 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 198), keys22138, rep22138⟩
-
-noncomputable def keys22139 : List PatternKey := [⟨7, 59133, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22139 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35331, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41609, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22139 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 199) =
-    some keys22139 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 199) (flagsPresent _)
-      (flagsPresent _) witnesses22139 keys22139 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 198)
+    [(EN.Certificate.SharedKeys.v35327, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41596, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22139 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 199), keys22139, rep22139⟩
-
-noncomputable def keys22140 : List PatternKey := [⟨7, 59133, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22140 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35321, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41611, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22140 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 200) =
-    some keys22140 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 200) (flagsPresent _)
-      (flagsPresent _) witnesses22140 keys22140 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 199)
+    [(EN.Certificate.SharedKeys.v35331, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41609, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22140 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 200), keys22140, rep22140⟩
-
-noncomputable def keys22141 : List PatternKey := [⟨7, 59133, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22141 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35306, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41612, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22141 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 201) =
-    some keys22141 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 201) (flagsPresent _)
-      (flagsPresent _) witnesses22141 keys22141 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 200)
+    [(EN.Certificate.SharedKeys.v35321, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41611, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22141 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 201), keys22141, rep22141⟩
-
-noncomputable def keys22142 : List PatternKey := [⟨7, 59133, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22142 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35313, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41600, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22142 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 202) =
-    some keys22142 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 202) (flagsPresent _)
-      (flagsPresent _) witnesses22142 keys22142 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 201)
+    [(EN.Certificate.SharedKeys.v35306, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41612, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22142 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 202), keys22142, rep22142⟩
-
-noncomputable def keys22143 : List PatternKey := [⟨7, 59133, 9, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22143 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35337, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41616, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22143 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 203) =
-    some keys22143 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 203) (flagsPresent _)
-      (flagsPresent _) witnesses22143 keys22143 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 202)
+    [(EN.Certificate.SharedKeys.v35313, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41600, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22143 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 203), keys22143, rep22143⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 203)
+    [(EN.Certificate.SharedKeys.v35337, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41616, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -588,549 +174,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22144 : List PatternKey := [⟨7, 59133, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22144 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35338, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41614, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22144 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 204) =
-    some keys22144 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 204) (flagsPresent _)
-      (flagsPresent _) witnesses22144 keys22144 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22144 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 204), keys22144, rep22144⟩
-
-noncomputable def keys22145 : List PatternKey := [⟨7, 59327, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22145 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41731, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22145 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 205) =
-    some keys22145 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 205) (flagsPresent _)
-      (flagsPresent _) witnesses22145 keys22145 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 204)
+    [(EN.Certificate.SharedKeys.v35338, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove349), (EN.Certificate.SharedKeys.v41614, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22145 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 205), keys22145, rep22145⟩
-
-noncomputable def keys22146 : List PatternKey := [⟨7, 59327, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22146 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35559, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41768, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22146 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 206) =
-    some keys22146 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 206) (flagsPresent _)
-      (flagsPresent _) witnesses22146 keys22146 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 205)
+    [(EN.Certificate.SharedKeys.v35538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41731, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22146 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 206), keys22146, rep22146⟩
-
-noncomputable def keys22147 : List PatternKey := [⟨7, 59327, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22147 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35545, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41756, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22147 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 207) =
-    some keys22147 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 207) (flagsPresent _)
-      (flagsPresent _) witnesses22147 keys22147 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 206)
+    [(EN.Certificate.SharedKeys.v35559, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41768, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22147 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 207), keys22147, rep22147⟩
-
-noncomputable def keys22148 : List PatternKey := [⟨7, 59327, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22148 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35552, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41769, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22148 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 208) =
-    some keys22148 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 208) (flagsPresent _)
-      (flagsPresent _) witnesses22148 keys22148 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 207)
+    [(EN.Certificate.SharedKeys.v35545, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41756, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22148 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 208), keys22148, rep22148⟩
-
-noncomputable def keys22149 : List PatternKey := [⟨7, 59327, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22149 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35552, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove355), (EN.Certificate.SharedKeys.v41744, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22149 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 209) =
-    some keys22149 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 209) (flagsPresent _)
-      (flagsPresent _) witnesses22149 keys22149 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 208)
+    [(EN.Certificate.SharedKeys.v35552, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41769, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22149 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 209), keys22149, rep22149⟩
-
-noncomputable def keys22150 : List PatternKey := [⟨7, 59327, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22150 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35562, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41772, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22150 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 210) =
-    some keys22150 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 210) (flagsPresent _)
-      (flagsPresent _) witnesses22150 keys22150 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 209)
+    [(EN.Certificate.SharedKeys.v35552, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove355), (EN.Certificate.SharedKeys.v41744, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22150 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 210), keys22150, rep22150⟩
-
-noncomputable def keys22151 : List PatternKey := [⟨7, 59327, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22151 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35560, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41773, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22151 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 211) =
-    some keys22151 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 211) (flagsPresent _)
-      (flagsPresent _) witnesses22151 keys22151 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 210)
+    [(EN.Certificate.SharedKeys.v35562, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41772, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22151 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 211), keys22151, rep22151⟩
-
-noncomputable def keys22152 : List PatternKey := [⟨7, 59327, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22152 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35560, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove355), (EN.Certificate.SharedKeys.v41770, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22152 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 212) =
-    some keys22152 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 212) (flagsPresent _)
-      (flagsPresent _) witnesses22152 keys22152 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 211)
+    [(EN.Certificate.SharedKeys.v35560, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41773, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22152 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 212), keys22152, rep22152⟩
-
-noncomputable def keys22153 : List PatternKey := [⟨7, 59327, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22153 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35564, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41777, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22153 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 213) =
-    some keys22153 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 213) (flagsPresent _)
-      (flagsPresent _) witnesses22153 keys22153 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 212)
+    [(EN.Certificate.SharedKeys.v35560, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove355), (EN.Certificate.SharedKeys.v41770, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22153 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 213), keys22153, rep22153⟩
-
-noncomputable def keys22154 : List PatternKey := [⟨7, 59327, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22154 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35565, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41775, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22154 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 214) =
-    some keys22154 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 214) (flagsPresent _)
-      (flagsPresent _) witnesses22154 keys22154 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 213)
+    [(EN.Certificate.SharedKeys.v35564, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41777, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22154 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 214), keys22154, rep22154⟩
-
-noncomputable def keys22155 : List PatternKey := [⟨7, 114042, 11, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22155 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39331, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42343, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22155 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 215) =
-    some keys22155 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 215) (flagsPresent _)
-      (flagsPresent _) witnesses22155 keys22155 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 214)
+    [(EN.Certificate.SharedKeys.v35565, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove354), (EN.Certificate.SharedKeys.v41775, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22155 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 215), keys22155, rep22155⟩
-
-noncomputable def keys22156 : List PatternKey := [⟨7, 114042, 1, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22156 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39274, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42338, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1054)]
-
-theorem rep22156 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 216) =
-    some keys22156 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 216) (flagsPresent _)
-      (flagsPresent _) witnesses22156 keys22156 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 215)
+    [(EN.Certificate.SharedKeys.v39331, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42343, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22156 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 216), keys22156, rep22156⟩
-
-noncomputable def keys22157 : List PatternKey := [⟨7, 114042, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22157 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39332, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42344, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22157 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 217) =
-    some keys22157 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 217) (flagsPresent _)
-      (flagsPresent _) witnesses22157 keys22157 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 216)
+    [(EN.Certificate.SharedKeys.v39274, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42338, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1054)] (by checked_rfl)
 
 noncomputable def representative22157 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 217), keys22157, rep22157⟩
-
-noncomputable def keys22158 : List PatternKey := [⟨7, 114042, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22158 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39312, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42342, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22158 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 218) =
-    some keys22158 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 218) (flagsPresent _)
-      (flagsPresent _) witnesses22158 keys22158 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 217)
+    [(EN.Certificate.SharedKeys.v39332, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42344, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22158 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 218), keys22158, rep22158⟩
-
-noncomputable def keys22159 : List PatternKey := [⟨7, 114042, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22159 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39285, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42339, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22159 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 219) =
-    some keys22159 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 219) (flagsPresent _)
-      (flagsPresent _) witnesses22159 keys22159 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 218)
+    [(EN.Certificate.SharedKeys.v39312, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42342, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22159 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 219), keys22159, rep22159⟩
-
-noncomputable def keys22160 : List PatternKey := [⟨7, 114042, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22160 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39319, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42345, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22160 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 220) =
-    some keys22160 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 220) (flagsPresent _)
-      (flagsPresent _) witnesses22160 keys22160 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 219)
+    [(EN.Certificate.SharedKeys.v39285, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42339, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22160 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 220), keys22160, rep22160⟩
-
-noncomputable def keys22161 : List PatternKey := [⟨7, 114042, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22161 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39295, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42341, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22161 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 221) =
-    some keys22161 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 221) (flagsPresent _)
-      (flagsPresent _) witnesses22161 keys22161 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 220)
+    [(EN.Certificate.SharedKeys.v39319, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42345, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22161 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 221), keys22161, rep22161⟩
-
-noncomputable def keys22162 : List PatternKey := [⟨7, 114042, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22162 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39304, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42340, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22162 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 222) =
-    some keys22162 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 222) (flagsPresent _)
-      (flagsPresent _) witnesses22162 keys22162 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 221)
+    [(EN.Certificate.SharedKeys.v39295, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42341, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22162 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 222), keys22162, rep22162⟩
-
-noncomputable def keys22163 : List PatternKey := [⟨7, 114042, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22163 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39325, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42346, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)]
-
-theorem rep22163 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 223) =
-    some keys22163 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 223) (flagsPresent _)
-      (flagsPresent _) witnesses22163 keys22163 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 222)
+    [(EN.Certificate.SharedKeys.v39304, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42340, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22163 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 223), keys22163, rep22163⟩
-
-noncomputable def keys22164 : List PatternKey := [⟨7, 120639, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22164 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41464, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove405), (EN.Certificate.SharedKeys.v42875, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)]
-
-theorem rep22164 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 224) =
-    some keys22164 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 224) (flagsPresent _)
-      (flagsPresent _) witnesses22164 keys22164 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 223)
+    [(EN.Certificate.SharedKeys.v39325, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42346, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1055)] (by checked_rfl)
 
 noncomputable def representative22164 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 224), keys22164, rep22164⟩
-
-noncomputable def keys22165 : List PatternKey := [⟨7, 120639, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22165 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41462, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42873, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1062)]
-
-theorem rep22165 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 225) =
-    some keys22165 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 225) (flagsPresent _)
-      (flagsPresent _) witnesses22165 keys22165 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 224)
+    [(EN.Certificate.SharedKeys.v41464, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove405), (EN.Certificate.SharedKeys.v42875, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)] (by checked_rfl)
 
 noncomputable def representative22165 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 225), keys22165, rep22165⟩
-
-noncomputable def keys22166 : List PatternKey := [⟨7, 120639, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22166 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41472, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove404), (EN.Certificate.SharedKeys.v42876, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)]
-
-theorem rep22166 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 226) =
-    some keys22166 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 226) (flagsPresent _)
-      (flagsPresent _) witnesses22166 keys22166 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 225)
+    [(EN.Certificate.SharedKeys.v41462, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42873, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1062)] (by checked_rfl)
 
 noncomputable def representative22166 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 226), keys22166, rep22166⟩
-
-noncomputable def keys22167 : List PatternKey := [⟨7, 120639, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22167 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41470, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42874, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)]
-
-theorem rep22167 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 227) =
-    some keys22167 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 227) (flagsPresent _)
-      (flagsPresent _) witnesses22167 keys22167 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 226)
+    [(EN.Certificate.SharedKeys.v41472, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove404), (EN.Certificate.SharedKeys.v42876, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)] (by checked_rfl)
 
 noncomputable def representative22167 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 227), keys22167, rep22167⟩
-
-noncomputable def keys22168 : List PatternKey := [⟨7, 120639, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22168 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41471, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove405), (EN.Certificate.SharedKeys.v42875, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1065)]
-
-theorem rep22168 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 228) =
-    some keys22168 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 228) (flagsPresent _)
-      (flagsPresent _) witnesses22168 keys22168 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 227)
+    [(EN.Certificate.SharedKeys.v41470, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42874, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)] (by checked_rfl)
 
 noncomputable def representative22168 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 228), keys22168, rep22168⟩
-
-noncomputable def keys22169 : List PatternKey := [⟨7, 120639, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22169 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41473, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42879, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)]
-
-theorem rep22169 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 229) =
-    some keys22169 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 229) (flagsPresent _)
-      (flagsPresent _) witnesses22169 keys22169 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 228)
+    [(EN.Certificate.SharedKeys.v41471, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove405), (EN.Certificate.SharedKeys.v42875, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1065)] (by checked_rfl)
 
 noncomputable def representative22169 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 229), keys22169, rep22169⟩
-
-noncomputable def keys22170 : List PatternKey := [⟨7, 120639, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22170 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41478, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42881, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)]
-
-theorem rep22170 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 230) =
-    some keys22170 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 230) (flagsPresent _)
-      (flagsPresent _) witnesses22170 keys22170 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 229)
+    [(EN.Certificate.SharedKeys.v41473, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42879, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)] (by checked_rfl)
 
 noncomputable def representative22170 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 230), keys22170, rep22170⟩
-
-noncomputable def keys22171 : List PatternKey := [⟨7, 120639, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22171 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41475, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42880, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)]
-
-theorem rep22171 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 231) =
-    some keys22171 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 231) (flagsPresent _)
-      (flagsPresent _) witnesses22171 keys22171 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 230)
+    [(EN.Certificate.SharedKeys.v41478, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42881, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)] (by checked_rfl)
 
 noncomputable def representative22171 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 231), keys22171, rep22171⟩
-
-noncomputable def keys22172 : List PatternKey := [⟨7, 120639, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22172 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41474, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42879, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1065)]
-
-theorem rep22172 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 232) =
-    some keys22172 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 232) (flagsPresent _)
-      (flagsPresent _) witnesses22172 keys22172 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 231)
+    [(EN.Certificate.SharedKeys.v41475, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42880, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1063)] (by checked_rfl)
 
 noncomputable def representative22172 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 232), keys22172, rep22172⟩
-
-noncomputable def keys22173 : List PatternKey := [⟨7, 120639, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128831, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22173 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41479, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42881, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1065)]
-
-theorem rep22173 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 233) =
-    some keys22173 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 233) (flagsPresent _)
-      (flagsPresent _) witnesses22173 keys22173 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 232)
+    [(EN.Certificate.SharedKeys.v41474, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42879, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1065)] (by checked_rfl)
 
 noncomputable def representative22173 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 233), keys22173, rep22173⟩
-
-noncomputable def keys22174 : List PatternKey := [⟨7, 120701, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22174 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41591, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42955, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22174 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 234) =
-    some keys22174 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 234) (flagsPresent _)
-      (flagsPresent _) witnesses22174 keys22174 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 233)
+    [(EN.Certificate.SharedKeys.v41479, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove407), (EN.Certificate.SharedKeys.v42881, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1065)] (by checked_rfl)
 
 noncomputable def representative22174 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 234), keys22174, rep22174⟩
-
-noncomputable def keys22175 : List PatternKey := [⟨7, 120701, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22175 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41608, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42973, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1071)]
-
-theorem rep22175 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 235) =
-    some keys22175 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 235) (flagsPresent _)
-      (flagsPresent _) witnesses22175 keys22175 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 234)
+    [(EN.Certificate.SharedKeys.v41591, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42955, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22175 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 235), keys22175, rep22175⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 235)
+    [(EN.Certificate.SharedKeys.v41608, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42973, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1071)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -1147,549 +317,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22176 : List PatternKey := [⟨7, 120701, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22176 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41597, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42964, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22176 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 236) =
-    some keys22176 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 236) (flagsPresent _)
-      (flagsPresent _) witnesses22176 keys22176 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22176 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 236), keys22176, rep22176⟩
-
-noncomputable def keys22177 : List PatternKey := [⟨7, 120701, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22177 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41618, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42974, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22177 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 237) =
-    some keys22177 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 237) (flagsPresent _)
-      (flagsPresent _) witnesses22177 keys22177 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 236)
+    [(EN.Certificate.SharedKeys.v41597, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42964, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22177 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 237), keys22177, rep22177⟩
-
-noncomputable def keys22178 : List PatternKey := [⟨7, 120701, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22178 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41612, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove418), (EN.Certificate.SharedKeys.v42977, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22178 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 238) =
-    some keys22178 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 238) (flagsPresent _)
-      (flagsPresent _) witnesses22178 keys22178 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 237)
+    [(EN.Certificate.SharedKeys.v41618, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42974, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22178 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 238), keys22178, rep22178⟩
-
-noncomputable def keys22179 : List PatternKey := [⟨7, 120701, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22179 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41620, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42978, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22179 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 239) =
-    some keys22179 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 239) (flagsPresent _)
-      (flagsPresent _) witnesses22179 keys22179 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 238)
+    [(EN.Certificate.SharedKeys.v41612, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove418), (EN.Certificate.SharedKeys.v42977, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22179 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 239), keys22179, rep22179⟩
-
-noncomputable def keys22180 : List PatternKey := [⟨7, 120701, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22180 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41602, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove418), (EN.Certificate.SharedKeys.v42975, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22180 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 240) =
-    some keys22180 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 240) (flagsPresent _)
-      (flagsPresent _) witnesses22180 keys22180 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 239)
+    [(EN.Certificate.SharedKeys.v41620, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42978, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22180 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 240), keys22180, rep22180⟩
-
-noncomputable def keys22181 : List PatternKey := [⟨7, 120701, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22181 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41623, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42983, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22181 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 241) =
-    some keys22181 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 241) (flagsPresent _)
-      (flagsPresent _) witnesses22181 keys22181 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 240)
+    [(EN.Certificate.SharedKeys.v41602, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove418), (EN.Certificate.SharedKeys.v42975, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22181 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 241), keys22181, rep22181⟩
-
-noncomputable def keys22182 : List PatternKey := [⟨7, 120701, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22182 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41621, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42980, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22182 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 242) =
-    some keys22182 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 242) (flagsPresent _)
-      (flagsPresent _) witnesses22182 keys22182 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 241)
+    [(EN.Certificate.SharedKeys.v41623, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42983, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22182 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 242), keys22182, rep22182⟩
-
-noncomputable def keys22183 : List PatternKey := [⟨7, 120701, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128893, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22183 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41622, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42981, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)]
-
-theorem rep22183 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 243) =
-    some keys22183 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 243) (flagsPresent _)
-      (flagsPresent _) witnesses22183 keys22183 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 242)
+    [(EN.Certificate.SharedKeys.v41621, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42980, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22183 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 243), keys22183, rep22183⟩
-
-noncomputable def keys22184 : List PatternKey := [⟨7, 120703, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22184 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41732, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43021, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22184 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 244) =
-    some keys22184 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 244) (flagsPresent _)
-      (flagsPresent _) witnesses22184 keys22184 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 243)
+    [(EN.Certificate.SharedKeys.v41622, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove417), (EN.Certificate.SharedKeys.v42981, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1072)] (by checked_rfl)
 
 noncomputable def representative22184 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 244), keys22184, rep22184⟩
-
-noncomputable def keys22185 : List PatternKey := [⟨7, 120703, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22185 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41768, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43037, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1075)]
-
-theorem rep22185 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 245) =
-    some keys22185 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 245) (flagsPresent _)
-      (flagsPresent _) witnesses22185 keys22185 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 244)
+    [(EN.Certificate.SharedKeys.v41732, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43021, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22185 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 245), keys22185, rep22185⟩
-
-noncomputable def keys22186 : List PatternKey := [⟨7, 120703, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22186 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41757, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43030, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22186 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 246) =
-    some keys22186 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 246) (flagsPresent _)
-      (flagsPresent _) witnesses22186 keys22186 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 245)
+    [(EN.Certificate.SharedKeys.v41768, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43037, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1075)] (by checked_rfl)
 
 noncomputable def representative22186 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 246), keys22186, rep22186⟩
-
-noncomputable def keys22187 : List PatternKey := [⟨7, 120703, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22187 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41779, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43038, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22187 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 247) =
-    some keys22187 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 247) (flagsPresent _)
-      (flagsPresent _) witnesses22187 keys22187 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 246)
+    [(EN.Certificate.SharedKeys.v41757, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43030, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22187 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 247), keys22187, rep22187⟩
-
-noncomputable def keys22188 : List PatternKey := [⟨7, 120703, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22188 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41745, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43021, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1078)]
-
-theorem rep22188 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 248) =
-    some keys22188 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 248) (flagsPresent _)
-      (flagsPresent _) witnesses22188 keys22188 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 247)
+    [(EN.Certificate.SharedKeys.v41779, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43038, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22188 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 248), keys22188, rep22188⟩
-
-noncomputable def keys22189 : List PatternKey := [⟨7, 120703, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22189 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41781, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43041, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22189 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 249) =
-    some keys22189 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 249) (flagsPresent _)
-      (flagsPresent _) witnesses22189 keys22189 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 248)
+    [(EN.Certificate.SharedKeys.v41745, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43021, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1078)] (by checked_rfl)
 
 noncomputable def representative22189 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 249), keys22189, rep22189⟩
-
-noncomputable def keys22190 : List PatternKey := [⟨7, 120703, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22190 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41783, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43042, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22190 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 250) =
-    some keys22190 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 250) (flagsPresent _)
-      (flagsPresent _) witnesses22190 keys22190 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 249)
+    [(EN.Certificate.SharedKeys.v41781, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43041, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22190 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 250), keys22190, rep22190⟩
-
-noncomputable def keys22191 : List PatternKey := [⟨7, 120703, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22191 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41780, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43039, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22191 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 251) =
-    some keys22191 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 251) (flagsPresent _)
-      (flagsPresent _) witnesses22191 keys22191 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 250)
+    [(EN.Certificate.SharedKeys.v41783, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43042, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22191 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 251), keys22191, rep22191⟩
-
-noncomputable def keys22192 : List PatternKey := [⟨7, 120703, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22192 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41786, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43044, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)]
-
-theorem rep22192 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 252) =
-    some keys22192 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 252) (flagsPresent _)
-      (flagsPresent _) witnesses22192 keys22192 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 251)
+    [(EN.Certificate.SharedKeys.v41780, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43039, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22192 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 252), keys22192, rep22192⟩
-
-noncomputable def keys22193 : List PatternKey := [⟨7, 120703, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22193 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41784, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43041, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1078)]
-
-theorem rep22193 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 253) =
-    some keys22193 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 253) (flagsPresent _)
-      (flagsPresent _) witnesses22193 keys22193 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 252)
+    [(EN.Certificate.SharedKeys.v41786, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43044, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1076)] (by checked_rfl)
 
 noncomputable def representative22193 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 253), keys22193, rep22193⟩
-
-noncomputable def keys22194 : List PatternKey := [⟨7, 120703, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128895, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22194 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v41785, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43042, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1078)]
-
-theorem rep22194 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 254) =
-    some keys22194 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 254) (flagsPresent _)
-      (flagsPresent _) witnesses22194 keys22194 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 253)
+    [(EN.Certificate.SharedKeys.v41784, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43041, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1078)] (by checked_rfl)
 
 noncomputable def representative22194 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 254), keys22194, rep22194⟩
-
-noncomputable def keys22195 : List PatternKey := [⟨7, 61177, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22195 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35938, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42134, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22195 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 255) =
-    some keys22195 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 255) (flagsPresent _)
-      (flagsPresent _) witnesses22195 keys22195 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 254)
+    [(EN.Certificate.SharedKeys.v41785, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove420), (EN.Certificate.SharedKeys.v43042, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1078)] (by checked_rfl)
 
 noncomputable def representative22195 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 255), keys22195, rep22195⟩
-
-noncomputable def keys22196 : List PatternKey := [⟨7, 61177, 9, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22196 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35948, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove536), (EN.Certificate.SharedKeys.v42159, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22196 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 256) =
-    some keys22196 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 256) (flagsPresent _)
-      (flagsPresent _) witnesses22196 keys22196 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 255)
+    [(EN.Certificate.SharedKeys.v35938, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42134, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22196 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 256), keys22196, rep22196⟩
-
-noncomputable def keys22197 : List PatternKey := [⟨7, 61177, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22197 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35914, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42146, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22197 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 257) =
-    some keys22197 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 257) (flagsPresent _)
-      (flagsPresent _) witnesses22197 keys22197 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 256)
+    [(EN.Certificate.SharedKeys.v35948, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove536), (EN.Certificate.SharedKeys.v42159, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22197 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 257), keys22197, rep22197⟩
-
-noncomputable def keys22198 : List PatternKey := [⟨7, 61177, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22198 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35943, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42158, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22198 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 258) =
-    some keys22198 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 258) (flagsPresent _)
-      (flagsPresent _) witnesses22198 keys22198 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 257)
+    [(EN.Certificate.SharedKeys.v35914, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42146, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22198 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 258), keys22198, rep22198⟩
-
-noncomputable def keys22199 : List PatternKey := [⟨7, 61177, 9, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22199 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35951, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42162, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22199 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 259) =
-    some keys22199 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 259) (flagsPresent _)
-      (flagsPresent _) witnesses22199 keys22199 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 258)
+    [(EN.Certificate.SharedKeys.v35943, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42158, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22199 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 259), keys22199, rep22199⟩
-
-noncomputable def keys22200 : List PatternKey := [⟨7, 61177, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22200 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35949, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42161, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22200 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 260) =
-    some keys22200 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 260) (flagsPresent _)
-      (flagsPresent _) witnesses22200 keys22200 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 259)
+    [(EN.Certificate.SharedKeys.v35951, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42162, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22200 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 260), keys22200, rep22200⟩
-
-noncomputable def keys22201 : List PatternKey := [⟨7, 61177, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22201 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35931, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove536), (EN.Certificate.SharedKeys.v42165, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22201 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 261) =
-    some keys22201 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 261) (flagsPresent _)
-      (flagsPresent _) witnesses22201 keys22201 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 260)
+    [(EN.Certificate.SharedKeys.v35949, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42161, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22201 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 261), keys22201, rep22201⟩
-
-noncomputable def keys22202 : List PatternKey := [⟨7, 61177, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22202 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35922, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42163, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22202 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 262) =
-    some keys22202 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 262) (flagsPresent _)
-      (flagsPresent _) witnesses22202 keys22202 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 261)
+    [(EN.Certificate.SharedKeys.v35931, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove536), (EN.Certificate.SharedKeys.v42165, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22202 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 262), keys22202, rep22202⟩
-
-noncomputable def keys22203 : List PatternKey := [⟨7, 61177, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122683, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22203 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35952, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42167, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)]
-
-theorem rep22203 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 263) =
-    some keys22203 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 263) (flagsPresent _)
-      (flagsPresent _) witnesses22203 keys22203 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 262)
+    [(EN.Certificate.SharedKeys.v35922, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42163, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22203 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 263), keys22203, rep22203⟩
-
-noncomputable def keys22204 : List PatternKey := [⟨7, 61247, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22204 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36220, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42276, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)]
-
-theorem rep22204 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 264) =
-    some keys22204 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 264) (flagsPresent _)
-      (flagsPresent _) witnesses22204 keys22204 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 263)
+    [(EN.Certificate.SharedKeys.v35952, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove537), (EN.Certificate.SharedKeys.v42167, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1211)] (by checked_rfl)
 
 noncomputable def representative22204 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 264), keys22204, rep22204⟩
-
-noncomputable def keys22205 : List PatternKey := [⟨7, 61247, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22205 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36235, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove540), (EN.Certificate.SharedKeys.v42297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)]
-
-theorem rep22205 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 265) =
-    some keys22205 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 265) (flagsPresent _)
-      (flagsPresent _) witnesses22205 keys22205 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 264)
+    [(EN.Certificate.SharedKeys.v36220, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42276, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)] (by checked_rfl)
 
 noncomputable def representative22205 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 265), keys22205, rep22205⟩
-
-noncomputable def keys22206 : List PatternKey := [⟨7, 61247, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22206 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36220, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42285, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)]
-
-theorem rep22206 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 266) =
-    some keys22206 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 266) (flagsPresent _)
-      (flagsPresent _) witnesses22206 keys22206 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 265)
+    [(EN.Certificate.SharedKeys.v36235, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove540), (EN.Certificate.SharedKeys.v42297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)] (by checked_rfl)
 
 noncomputable def representative22206 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 266), keys22206, rep22206⟩
-
-noncomputable def keys22207 : List PatternKey := [⟨7, 61247, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22207 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36228, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)]
-
-theorem rep22207 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 267) =
-    some keys22207 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 267) (flagsPresent _)
-      (flagsPresent _) witnesses22207 keys22207 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 266)
+    [(EN.Certificate.SharedKeys.v36220, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42285, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)] (by checked_rfl)
 
 noncomputable def representative22207 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 267), keys22207, rep22207⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 267)
+    [(EN.Certificate.SharedKeys.v36228, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -1706,549 +460,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22208 : List PatternKey := [⟨7, 61247, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22208 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36228, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42285, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)]
-
-theorem rep22208 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 268) =
-    some keys22208 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 268) (flagsPresent _)
-      (flagsPresent _) witnesses22208 keys22208 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22208 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 268), keys22208, rep22208⟩
-
-noncomputable def keys22209 : List PatternKey := [⟨7, 61247, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22209 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36238, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42299, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)]
-
-theorem rep22209 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 269) =
-    some keys22209 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 269) (flagsPresent _)
-      (flagsPresent _) witnesses22209 keys22209 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 268)
+    [(EN.Certificate.SharedKeys.v36228, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42285, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)] (by checked_rfl)
 
 noncomputable def representative22209 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 269), keys22209, rep22209⟩
-
-noncomputable def keys22210 : List PatternKey := [⟨7, 61247, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22210 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36236, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42299, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)]
-
-theorem rep22210 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 270) =
-    some keys22210 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 270) (flagsPresent _)
-      (flagsPresent _) witnesses22210 keys22210 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 269)
+    [(EN.Certificate.SharedKeys.v36238, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42299, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)] (by checked_rfl)
 
 noncomputable def representative22210 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 270), keys22210, rep22210⟩
-
-noncomputable def keys22211 : List PatternKey := [⟨7, 61247, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22211 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36238, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42302, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)]
-
-theorem rep22211 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 271) =
-    some keys22211 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 271) (flagsPresent _)
-      (flagsPresent _) witnesses22211 keys22211 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 270)
+    [(EN.Certificate.SharedKeys.v36236, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42299, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)] (by checked_rfl)
 
 noncomputable def representative22211 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 271), keys22211, rep22211⟩
-
-noncomputable def keys22212 : List PatternKey := [⟨7, 61247, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22212 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36236, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42300, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)]
-
-theorem rep22212 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 272) =
-    some keys22212 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 272) (flagsPresent _)
-      (flagsPresent _) witnesses22212 keys22212 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 271)
+    [(EN.Certificate.SharedKeys.v36238, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42302, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)] (by checked_rfl)
 
 noncomputable def representative22212 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 272), keys22212, rep22212⟩
-
-noncomputable def keys22213 : List PatternKey := [⟨7, 61247, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122687, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22213 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36239, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42302, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)]
-
-theorem rep22213 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 273) =
-    some keys22213 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 273) (flagsPresent _)
-      (flagsPresent _) witnesses22213 keys22213 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 272)
+    [(EN.Certificate.SharedKeys.v36236, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove543), (EN.Certificate.SharedKeys.v42300, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1215)] (by checked_rfl)
 
 noncomputable def representative22213 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 273), keys22213, rep22213⟩
-
-noncomputable def keys22214 : List PatternKey := [⟨7, 61309, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22214 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36288, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42505, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22214 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 274) =
-    some keys22214 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 274) (flagsPresent _)
-      (flagsPresent _) witnesses22214 keys22214 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 273)
+    [(EN.Certificate.SharedKeys.v36239, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove541), (EN.Certificate.SharedKeys.v42302, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1214)] (by checked_rfl)
 
 noncomputable def representative22214 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 274), keys22214, rep22214⟩
-
-noncomputable def keys22215 : List PatternKey := [⟨7, 61309, 9, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22215 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36331, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove549), (EN.Certificate.SharedKeys.v42525, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22215 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 275) =
-    some keys22215 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 275) (flagsPresent _)
-      (flagsPresent _) witnesses22215 keys22215 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 274)
+    [(EN.Certificate.SharedKeys.v36288, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42505, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22215 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 275), keys22215, rep22215⟩
-
-noncomputable def keys22216 : List PatternKey := [⟨7, 61309, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22216 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36321, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42512, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22216 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 276) =
-    some keys22216 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 276) (flagsPresent _)
-      (flagsPresent _) witnesses22216 keys22216 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 275)
+    [(EN.Certificate.SharedKeys.v36331, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove549), (EN.Certificate.SharedKeys.v42525, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22216 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 276), keys22216, rep22216⟩
-
-noncomputable def keys22217 : List PatternKey := [⟨7, 61309, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22217 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36326, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42526, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22217 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 277) =
-    some keys22217 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 277) (flagsPresent _)
-      (flagsPresent _) witnesses22217 keys22217 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 276)
+    [(EN.Certificate.SharedKeys.v36321, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42512, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22217 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 277), keys22217, rep22217⟩
-
-noncomputable def keys22218 : List PatternKey := [⟨7, 61309, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22218 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36314, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove549), (EN.Certificate.SharedKeys.v42528, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22218 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 278) =
-    some keys22218 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 278) (flagsPresent _)
-      (flagsPresent _) witnesses22218 keys22218 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 277)
+    [(EN.Certificate.SharedKeys.v36326, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42526, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22218 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 278), keys22218, rep22218⟩
-
-noncomputable def keys22219 : List PatternKey := [⟨7, 61309, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22219 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36305, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42529, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22219 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 279) =
-    some keys22219 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 279) (flagsPresent _)
-      (flagsPresent _) witnesses22219 keys22219 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 278)
+    [(EN.Certificate.SharedKeys.v36314, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove549), (EN.Certificate.SharedKeys.v42528, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22219 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 279), keys22219, rep22219⟩
-
-noncomputable def keys22220 : List PatternKey := [⟨7, 61309, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22220 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42516, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1226)]
-
-theorem rep22220 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 280) =
-    some keys22220 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 280) (flagsPresent _)
-      (flagsPresent _) witnesses22220 keys22220 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 279)
+    [(EN.Certificate.SharedKeys.v36305, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42529, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22220 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 280), keys22220, rep22220⟩
-
-noncomputable def keys22221 : List PatternKey := [⟨7, 61309, 9, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22221 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36334, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42534, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22221 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 281) =
-    some keys22221 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 281) (flagsPresent _)
-      (flagsPresent _) witnesses22221 keys22221 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 280)
+    [(EN.Certificate.SharedKeys.v36297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42516, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1226)] (by checked_rfl)
 
 noncomputable def representative22221 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 281), keys22221, rep22221⟩
-
-noncomputable def keys22222 : List PatternKey := [⟨7, 61309, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22222 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36332, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42530, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22222 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 282) =
-    some keys22222 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 282) (flagsPresent _)
-      (flagsPresent _) witnesses22222 keys22222 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 281)
+    [(EN.Certificate.SharedKeys.v36334, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42534, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22222 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 282), keys22222, rep22222⟩
-
-noncomputable def keys22223 : List PatternKey := [⟨7, 61309, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122749, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22223 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36335, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42532, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)]
-
-theorem rep22223 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 283) =
-    some keys22223 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 283) (flagsPresent _)
-      (flagsPresent _) witnesses22223 keys22223 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 282)
+    [(EN.Certificate.SharedKeys.v36332, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42530, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22223 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 283), keys22223, rep22223⟩
-
-noncomputable def keys22224 : List PatternKey := [⟨7, 61375, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22224 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36519, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42668, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22224 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 284) =
-    some keys22224 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 284) (flagsPresent _)
-      (flagsPresent _) witnesses22224 keys22224 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 283)
+    [(EN.Certificate.SharedKeys.v36335, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove550), (EN.Certificate.SharedKeys.v42532, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1225)] (by checked_rfl)
 
 noncomputable def representative22224 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 284), keys22224, rep22224⟩
-
-noncomputable def keys22225 : List PatternKey := [⟨7, 61375, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22225 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36554, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove552), (EN.Certificate.SharedKeys.v42708, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22225 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 285) =
-    some keys22225 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 285) (flagsPresent _)
-      (flagsPresent _) witnesses22225 keys22225 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 284)
+    [(EN.Certificate.SharedKeys.v36519, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42668, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22225 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 285), keys22225, rep22225⟩
-
-noncomputable def keys22226 : List PatternKey := [⟨7, 61375, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22226 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36529, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42695, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22226 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 286) =
-    some keys22226 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 286) (flagsPresent _)
-      (flagsPresent _) witnesses22226 keys22226 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 285)
+    [(EN.Certificate.SharedKeys.v36554, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove552), (EN.Certificate.SharedKeys.v42708, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22226 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 286), keys22226, rep22226⟩
-
-noncomputable def keys22227 : List PatternKey := [⟨7, 61375, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22227 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36546, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42709, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22227 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 287) =
-    some keys22227 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 287) (flagsPresent _)
-      (flagsPresent _) witnesses22227 keys22227 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 286)
+    [(EN.Certificate.SharedKeys.v36529, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42695, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22227 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 287), keys22227, rep22227⟩
-
-noncomputable def keys22228 : List PatternKey := [⟨7, 61375, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22228 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42682, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22228 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 288) =
-    some keys22228 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 288) (flagsPresent _)
-      (flagsPresent _) witnesses22228 keys22228 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 287)
+    [(EN.Certificate.SharedKeys.v36546, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42709, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22228 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 288), keys22228, rep22228⟩
-
-noncomputable def keys22229 : List PatternKey := [⟨7, 61375, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22229 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36558, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42712, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22229 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 289) =
-    some keys22229 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 289) (flagsPresent _)
-      (flagsPresent _) witnesses22229 keys22229 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 288)
+    [(EN.Certificate.SharedKeys.v36538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42682, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22229 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 289), keys22229, rep22229⟩
-
-noncomputable def keys22230 : List PatternKey := [⟨7, 61375, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22230 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36556, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42713, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22230 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 290) =
-    some keys22230 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 290) (flagsPresent _)
-      (flagsPresent _) witnesses22230 keys22230 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 289)
+    [(EN.Certificate.SharedKeys.v36558, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42712, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22230 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 290), keys22230, rep22230⟩
-
-noncomputable def keys22231 : List PatternKey := [⟨7, 61375, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22231 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36555, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42710, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22231 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 291) =
-    some keys22231 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 291) (flagsPresent _)
-      (flagsPresent _) witnesses22231 keys22231 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 290)
+    [(EN.Certificate.SharedKeys.v36556, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42713, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22231 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 291), keys22231, rep22231⟩
-
-noncomputable def keys22232 : List PatternKey := [⟨7, 61375, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22232 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36561, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42718, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22232 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 292) =
-    some keys22232 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 292) (flagsPresent _)
-      (flagsPresent _) witnesses22232 keys22232 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 291)
+    [(EN.Certificate.SharedKeys.v36555, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42710, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22232 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 292), keys22232, rep22232⟩
-
-noncomputable def keys22233 : List PatternKey := [⟨7, 61375, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22233 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36559, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42714, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22233 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 293) =
-    some keys22233 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 293) (flagsPresent _)
-      (flagsPresent _) witnesses22233 keys22233 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 292)
+    [(EN.Certificate.SharedKeys.v36561, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42718, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22233 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 293), keys22233, rep22233⟩
-
-noncomputable def keys22234 : List PatternKey := [⟨7, 61375, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122751, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22234 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v36562, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42716, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)]
-
-theorem rep22234 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 294) =
-    some keys22234 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 294) (flagsPresent _)
-      (flagsPresent _) witnesses22234 keys22234 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 293)
+    [(EN.Certificate.SharedKeys.v36559, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42714, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22234 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 294), keys22234, rep22234⟩
-
-noncomputable def keys22235 : List PatternKey := [⟨7, 122683, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22235 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42136, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43130, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22235 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 295) =
-    some keys22235 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 295) (flagsPresent _)
-      (flagsPresent _) witnesses22235 keys22235 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 294)
+    [(EN.Certificate.SharedKeys.v36562, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove553), (EN.Certificate.SharedKeys.v42716, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1229)] (by checked_rfl)
 
 noncomputable def representative22235 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 295), keys22235, rep22235⟩
-
-noncomputable def keys22236 : List PatternKey := [⟨7, 122683, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22236 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42159, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43148, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1274)]
-
-theorem rep22236 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 296) =
-    some keys22236 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 296) (flagsPresent _)
-      (flagsPresent _) witnesses22236 keys22236 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 295)
+    [(EN.Certificate.SharedKeys.v42136, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43130, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22236 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 296), keys22236, rep22236⟩
-
-noncomputable def keys22237 : List PatternKey := [⟨7, 122683, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22237 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42148, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43139, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22237 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 297) =
-    some keys22237 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 297) (flagsPresent _)
-      (flagsPresent _) witnesses22237 keys22237 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 296)
+    [(EN.Certificate.SharedKeys.v42159, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43148, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1274)] (by checked_rfl)
 
 noncomputable def representative22237 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 297), keys22237, rep22237⟩
-
-noncomputable def keys22238 : List PatternKey := [⟨7, 122683, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22238 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42169, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43149, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22238 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 298) =
-    some keys22238 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 298) (flagsPresent _)
-      (flagsPresent _) witnesses22238 keys22238 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 297)
+    [(EN.Certificate.SharedKeys.v42148, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43139, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22238 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 298), keys22238, rep22238⟩
-
-noncomputable def keys22239 : List PatternKey := [⟨7, 122683, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22239 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42179, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43155, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22239 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 299) =
-    some keys22239 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 299) (flagsPresent _)
-      (flagsPresent _) witnesses22239 keys22239 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 298)
+    [(EN.Certificate.SharedKeys.v42169, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43149, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22239 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 299), keys22239, rep22239⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 299)
+    [(EN.Certificate.SharedKeys.v42179, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43155, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -2265,549 +603,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22240 : List PatternKey := [⟨7, 122683, 5, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22240 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42180, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43156, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22240 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 300) =
-    some keys22240 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 300) (flagsPresent _)
-      (flagsPresent _) witnesses22240 keys22240 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22240 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 300), keys22240, rep22240⟩
-
-noncomputable def keys22241 : List PatternKey := [⟨7, 122683, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22241 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42183, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43158, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22241 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 301) =
-    some keys22241 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 301) (flagsPresent _)
-      (flagsPresent _) witnesses22241 keys22241 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 300)
+    [(EN.Certificate.SharedKeys.v42180, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43156, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22241 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 301), keys22241, rep22241⟩
-
-noncomputable def keys22242 : List PatternKey := [⟨7, 122683, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22242 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42185, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43152, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22242 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 302) =
-    some keys22242 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 302) (flagsPresent _)
-      (flagsPresent _) witnesses22242 keys22242 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 301)
+    [(EN.Certificate.SharedKeys.v42183, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43158, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22242 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 302), keys22242, rep22242⟩
-
-noncomputable def keys22243 : List PatternKey := [⟨7, 122683, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22243 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42182, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43150, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22243 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 303) =
-    some keys22243 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 303) (flagsPresent _)
-      (flagsPresent _) witnesses22243 keys22243 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 302)
+    [(EN.Certificate.SharedKeys.v42185, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43152, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22243 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 303), keys22243, rep22243⟩
-
-noncomputable def keys22244 : List PatternKey := [⟨7, 122683, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128958, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22244 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42186, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43153, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)]
-
-theorem rep22244 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 304) =
-    some keys22244 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 304) (flagsPresent _)
-      (flagsPresent _) witnesses22244 keys22244 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 303)
+    [(EN.Certificate.SharedKeys.v42182, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43150, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22244 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 304), keys22244, rep22244⟩
-
-noncomputable def keys22245 : List PatternKey := [⟨7, 122687, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22245 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42277, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43206, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22245 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 305) =
-    some keys22245 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 305) (flagsPresent _)
-      (flagsPresent _) witnesses22245 keys22245 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 304)
+    [(EN.Certificate.SharedKeys.v42186, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove591), (EN.Certificate.SharedKeys.v43153, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1275)] (by checked_rfl)
 
 noncomputable def representative22245 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 305), keys22245, rep22245⟩
-
-noncomputable def keys22246 : List PatternKey := [⟨7, 122687, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22246 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43224, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1277)]
-
-theorem rep22246 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 306) =
-    some keys22246 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 306) (flagsPresent _)
-      (flagsPresent _) witnesses22246 keys22246 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 305)
+    [(EN.Certificate.SharedKeys.v42277, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43206, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22246 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 306), keys22246, rep22246⟩
-
-noncomputable def keys22247 : List PatternKey := [⟨7, 122687, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22247 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42287, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove593), (EN.Certificate.SharedKeys.v43215, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22247 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 307) =
-    some keys22247 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 307) (flagsPresent _)
-      (flagsPresent _) witnesses22247 keys22247 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 306)
+    [(EN.Certificate.SharedKeys.v42297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43224, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1277)] (by checked_rfl)
 
 noncomputable def representative22247 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 307), keys22247, rep22247⟩
-
-noncomputable def keys22248 : List PatternKey := [⟨7, 122687, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22248 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42304, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove593), (EN.Certificate.SharedKeys.v43225, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22248 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 308) =
-    some keys22248 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 308) (flagsPresent _)
-      (flagsPresent _) witnesses22248 keys22248 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 307)
+    [(EN.Certificate.SharedKeys.v42287, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove593), (EN.Certificate.SharedKeys.v43215, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22248 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 308), keys22248, rep22248⟩
-
-noncomputable def keys22249 : List PatternKey := [⟨7, 122687, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22249 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42286, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43196, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22249 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 309) =
-    some keys22249 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 309) (flagsPresent _)
-      (flagsPresent _) witnesses22249 keys22249 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 308)
+    [(EN.Certificate.SharedKeys.v42304, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove593), (EN.Certificate.SharedKeys.v43225, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22249 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 309), keys22249, rep22249⟩
-
-noncomputable def keys22250 : List PatternKey := [⟨7, 122687, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22250 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42305, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43231, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22250 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 310) =
-    some keys22250 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 310) (flagsPresent _)
-      (flagsPresent _) witnesses22250 keys22250 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 309)
+    [(EN.Certificate.SharedKeys.v42286, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43196, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22250 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 310), keys22250, rep22250⟩
-
-noncomputable def keys22251 : List PatternKey := [⟨7, 122687, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22251 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42307, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43232, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22251 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 311) =
-    some keys22251 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 311) (flagsPresent _)
-      (flagsPresent _) witnesses22251 keys22251 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 310)
+    [(EN.Certificate.SharedKeys.v42305, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43231, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22251 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 311), keys22251, rep22251⟩
-
-noncomputable def keys22252 : List PatternKey := [⟨7, 122687, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22252 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42311, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43234, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22252 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 312) =
-    some keys22252 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 312) (flagsPresent _)
-      (flagsPresent _) witnesses22252 keys22252 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 311)
+    [(EN.Certificate.SharedKeys.v42307, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43232, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22252 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 312), keys22252, rep22252⟩
-
-noncomputable def keys22253 : List PatternKey := [⟨7, 122687, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22253 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42309, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43228, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22253 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 313) =
-    some keys22253 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 313) (flagsPresent _)
-      (flagsPresent _) witnesses22253 keys22253 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 312)
+    [(EN.Certificate.SharedKeys.v42311, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43234, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22253 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 313), keys22253, rep22253⟩
-
-noncomputable def keys22254 : List PatternKey := [⟨7, 122687, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22254 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42308, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43226, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22254 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 314) =
-    some keys22254 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 314) (flagsPresent _)
-      (flagsPresent _) witnesses22254 keys22254 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 313)
+    [(EN.Certificate.SharedKeys.v42309, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43228, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22254 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 314), keys22254, rep22254⟩
-
-noncomputable def keys22255 : List PatternKey := [⟨7, 122687, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128959, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22255 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42310, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43229, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)]
-
-theorem rep22255 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 315) =
-    some keys22255 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 315) (flagsPresent _)
-      (flagsPresent _) witnesses22255 keys22255 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 314)
+    [(EN.Certificate.SharedKeys.v42308, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43226, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22255 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 315), keys22255, rep22255⟩
-
-noncomputable def keys22256 : List PatternKey := [⟨7, 122749, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22256 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42506, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43271, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22256 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 316) =
-    some keys22256 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 316) (flagsPresent _)
-      (flagsPresent _) witnesses22256 keys22256 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 315)
+    [(EN.Certificate.SharedKeys.v42310, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove594), (EN.Certificate.SharedKeys.v43229, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0009.maskMove1278)] (by checked_rfl)
 
 noncomputable def representative22256 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 316), keys22256, rep22256⟩
-
-noncomputable def keys22257 : List PatternKey := [⟨7, 122749, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22257 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42525, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43290, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1291)]
-
-theorem rep22257 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 317) =
-    some keys22257 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 317) (flagsPresent _)
-      (flagsPresent _) witnesses22257 keys22257 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 316)
+    [(EN.Certificate.SharedKeys.v42506, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43271, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22257 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 317), keys22257, rep22257⟩
-
-noncomputable def keys22258 : List PatternKey := [⟨7, 122749, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22258 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42513, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43281, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22258 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 318) =
-    some keys22258 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 318) (flagsPresent _)
-      (flagsPresent _) witnesses22258 keys22258 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 317)
+    [(EN.Certificate.SharedKeys.v42525, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43290, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1291)] (by checked_rfl)
 
 noncomputable def representative22258 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 318), keys22258, rep22258⟩
-
-noncomputable def keys22259 : List PatternKey := [⟨7, 122749, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22259 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42536, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43291, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22259 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 319) =
-    some keys22259 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 319) (flagsPresent _)
-      (flagsPresent _) witnesses22259 keys22259 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 318)
+    [(EN.Certificate.SharedKeys.v42513, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43281, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22259 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 319), keys22259, rep22259⟩
-
-noncomputable def keys22260 : List PatternKey := [⟨7, 122749, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22260 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42529, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove604), (EN.Certificate.SharedKeys.v43296, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22260 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 320) =
-    some keys22260 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 320) (flagsPresent _)
-      (flagsPresent _) witnesses22260 keys22260 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 319)
+    [(EN.Certificate.SharedKeys.v42536, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43291, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22260 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 320), keys22260, rep22260⟩
-
-noncomputable def keys22261 : List PatternKey := [⟨7, 122749, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22261 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22261 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 321) =
-    some keys22261 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 321) (flagsPresent _)
-      (flagsPresent _) witnesses22261 keys22261 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 320)
+    [(EN.Certificate.SharedKeys.v42529, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove604), (EN.Certificate.SharedKeys.v43296, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22261 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 321), keys22261, rep22261⟩
-
-noncomputable def keys22262 : List PatternKey := [⟨7, 122749, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22262 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42518, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove604), (EN.Certificate.SharedKeys.v43275, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1294)]
-
-theorem rep22262 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 322) =
-    some keys22262 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 322) (flagsPresent _)
-      (flagsPresent _) witnesses22262 keys22262 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 321)
+    [(EN.Certificate.SharedKeys.v42538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43297, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22262 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 322), keys22262, rep22262⟩
-
-noncomputable def keys22263 : List PatternKey := [⟨7, 122749, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22263 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42542, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43299, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22263 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 323) =
-    some keys22263 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 323) (flagsPresent _)
-      (flagsPresent _) witnesses22263 keys22263 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 322)
+    [(EN.Certificate.SharedKeys.v42518, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove604), (EN.Certificate.SharedKeys.v43275, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1294)] (by checked_rfl)
 
 noncomputable def representative22263 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 323), keys22263, rep22263⟩
-
-noncomputable def keys22264 : List PatternKey := [⟨7, 122749, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22264 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42540, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43293, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22264 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 324) =
-    some keys22264 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 324) (flagsPresent _)
-      (flagsPresent _) witnesses22264 keys22264 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 323)
+    [(EN.Certificate.SharedKeys.v42542, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43299, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22264 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 324), keys22264, rep22264⟩
-
-noncomputable def keys22265 : List PatternKey := [⟨7, 122749, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22265 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42539, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43284, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1294)]
-
-theorem rep22265 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 325) =
-    some keys22265 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 325) (flagsPresent _)
-      (flagsPresent _) witnesses22265 keys22265 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 324)
+    [(EN.Certificate.SharedKeys.v42540, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43293, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22265 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 325), keys22265, rep22265⟩
-
-noncomputable def keys22266 : List PatternKey := [⟨7, 122749, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129022, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22266 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42541, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43294, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)]
-
-theorem rep22266 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 326) =
-    some keys22266 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 326) (flagsPresent _)
-      (flagsPresent _) witnesses22266 keys22266 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 325)
+    [(EN.Certificate.SharedKeys.v42539, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43284, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1294)] (by checked_rfl)
 
 noncomputable def representative22266 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 326), keys22266, rep22266⟩
-
-noncomputable def keys22267 : List PatternKey := [⟨7, 122751, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22267 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42669, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43324, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22267 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 327) =
-    some keys22267 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 327) (flagsPresent _)
-      (flagsPresent _) witnesses22267 keys22267 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 326)
+    [(EN.Certificate.SharedKeys.v42541, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove603), (EN.Certificate.SharedKeys.v43294, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1292)] (by checked_rfl)
 
 noncomputable def representative22267 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 327), keys22267, rep22267⟩
-
-noncomputable def keys22268 : List PatternKey := [⟨7, 122751, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22268 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42708, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43343, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1296)]
-
-theorem rep22268 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 328) =
-    some keys22268 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 328) (flagsPresent _)
-      (flagsPresent _) witnesses22268 keys22268 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 327)
+    [(EN.Certificate.SharedKeys.v42669, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43324, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22268 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 328), keys22268, rep22268⟩
-
-noncomputable def keys22269 : List PatternKey := [⟨7, 122751, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22269 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42696, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43334, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22269 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 329) =
-    some keys22269 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 329) (flagsPresent _)
-      (flagsPresent _) witnesses22269 keys22269 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 328)
+    [(EN.Certificate.SharedKeys.v42708, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43343, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1296)] (by checked_rfl)
 
 noncomputable def representative22269 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 329), keys22269, rep22269⟩
-
-noncomputable def keys22270 : List PatternKey := [⟨7, 122751, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22270 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42720, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43344, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22270 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 330) =
-    some keys22270 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 330) (flagsPresent _)
-      (flagsPresent _) witnesses22270 keys22270 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 329)
+    [(EN.Certificate.SharedKeys.v42696, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43334, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22270 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 330), keys22270, rep22270⟩
-
-noncomputable def keys22271 : List PatternKey := [⟨7, 122751, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22271 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42683, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43317, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22271 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 331) =
-    some keys22271 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 331) (flagsPresent _)
-      (flagsPresent _) witnesses22271 keys22271 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 330)
+    [(EN.Certificate.SharedKeys.v42720, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43344, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22271 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 331), keys22271, rep22271⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 331)
+    [(EN.Certificate.SharedKeys.v42683, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43317, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -2824,549 +746,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22272 : List PatternKey := [⟨7, 122751, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22272 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42722, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43349, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22272 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 332) =
-    some keys22272 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 332) (flagsPresent _)
-      (flagsPresent _) witnesses22272 keys22272 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22272 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 332), keys22272, rep22272⟩
-
-noncomputable def keys22273 : List PatternKey := [⟨7, 122751, 4, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22273 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42724, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43350, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22273 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 333) =
-    some keys22273 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 333) (flagsPresent _)
-      (flagsPresent _) witnesses22273 keys22273 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 332)
+    [(EN.Certificate.SharedKeys.v42722, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43349, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22273 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 333), keys22273, rep22273⟩
-
-noncomputable def keys22274 : List PatternKey := [⟨7, 122751, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22274 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42721, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43328, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1299)]
-
-theorem rep22274 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 334) =
-    some keys22274 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 334) (flagsPresent _)
-      (flagsPresent _) witnesses22274 keys22274 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 333)
+    [(EN.Certificate.SharedKeys.v42724, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43350, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22274 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 334), keys22274, rep22274⟩
-
-noncomputable def keys22275 : List PatternKey := [⟨7, 122751, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22275 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42728, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43352, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22275 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 335) =
-    some keys22275 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 335) (flagsPresent _)
-      (flagsPresent _) witnesses22275 keys22275 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 334)
+    [(EN.Certificate.SharedKeys.v42721, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43328, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1299)] (by checked_rfl)
 
 noncomputable def representative22275 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 335), keys22275, rep22275⟩
-
-noncomputable def keys22276 : List PatternKey := [⟨7, 122751, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22276 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42726, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43346, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22276 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 336) =
-    some keys22276 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 336) (flagsPresent _)
-      (flagsPresent _) witnesses22276 keys22276 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 335)
+    [(EN.Certificate.SharedKeys.v42728, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43352, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22276 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 336), keys22276, rep22276⟩
-
-noncomputable def keys22277 : List PatternKey := [⟨7, 122751, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22277 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42725, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43337, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1299)]
-
-theorem rep22277 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 337) =
-    some keys22277 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 337) (flagsPresent _)
-      (flagsPresent _) witnesses22277 keys22277 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 336)
+    [(EN.Certificate.SharedKeys.v42726, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43346, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22277 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 337), keys22277, rep22277⟩
-
-noncomputable def keys22278 : List PatternKey := [⟨7, 122751, 4, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 129023, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22278 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v42727, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43347, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)]
-
-theorem rep22278 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 126, blockIndex 338) =
-    some keys22278 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 126) (blockIndex 338) (flagsPresent _)
-      (flagsPresent _) witnesses22278 keys22278 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 337)
+    [(EN.Certificate.SharedKeys.v42725, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43337, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1299)] (by checked_rfl)
 
 noncomputable def representative22278 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 126, blockIndex 338), keys22278, rep22278⟩
-
-noncomputable def keys22279 : List PatternKey := [⟨7, 16319, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 49087, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22279 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v21468, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove225), (EN.Certificate.SharedKeys.v34577, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove848)]
-
-theorem rep22279 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 127) =
-    some keys22279 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 127) (flagsPresent _)
-      (flagsPresent _) witnesses22279 keys22279 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 126) (blockIndex 338)
+    [(EN.Certificate.SharedKeys.v42727, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0004.maskMove607), (EN.Certificate.SharedKeys.v43347, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0010.maskMove1297)] (by checked_rfl)
 
 noncomputable def representative22279 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 127), keys22279, rep22279⟩
-
-noncomputable def keys22280 : List PatternKey := [⟨7, 16319, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 49087, 9, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22280 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v21470, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove225), (EN.Certificate.SharedKeys.v34578, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove848)]
-
-theorem rep22280 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 128) =
-    some keys22280 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 128) (flagsPresent _)
-      (flagsPresent _) witnesses22280 keys22280 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 127)
+    [(EN.Certificate.SharedKeys.v21468, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove225), (EN.Certificate.SharedKeys.v34577, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove848)] (by checked_rfl)
 
 noncomputable def representative22280 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 128), keys22280, rep22280⟩
-
-noncomputable def keys22281 : List PatternKey := [⟨7, 16319, 7, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 49087, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22281 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v21469, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove226), (EN.Certificate.SharedKeys.v34571, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove849)]
-
-theorem rep22281 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 129) =
-    some keys22281 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 129) (flagsPresent _)
-      (flagsPresent _) witnesses22281 keys22281 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 128)
+    [(EN.Certificate.SharedKeys.v21470, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove225), (EN.Certificate.SharedKeys.v34578, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove848)] (by checked_rfl)
 
 noncomputable def representative22281 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 129), keys22281, rep22281⟩
-
-noncomputable def keys22282 : List PatternKey := [⟨7, 16319, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 49087, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22282 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v21471, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove225), (EN.Certificate.SharedKeys.v34580, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove848)]
-
-theorem rep22282 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 130) =
-    some keys22282 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 130) (flagsPresent _)
-      (flagsPresent _) witnesses22282 keys22282 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 129)
+    [(EN.Certificate.SharedKeys.v21469, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove226), (EN.Certificate.SharedKeys.v34571, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove849)] (by checked_rfl)
 
 noncomputable def representative22282 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 130), keys22282, rep22282⟩
-
-noncomputable def keys22283 : List PatternKey := [⟨7, 16319, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 49087, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22283 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v21472, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove226), (EN.Certificate.SharedKeys.v34579, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove849)]
-
-theorem rep22283 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 131) =
-    some keys22283 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 131) (flagsPresent _)
-      (flagsPresent _) witnesses22283 keys22283 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 130)
+    [(EN.Certificate.SharedKeys.v21471, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove225), (EN.Certificate.SharedKeys.v34580, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove848)] (by checked_rfl)
 
 noncomputable def representative22283 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 131), keys22283, rep22283⟩
-
-noncomputable def keys22284 : List PatternKey := [⟨7, 48823, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 0, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22284 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33232, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40415, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22284 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 132) =
-    some keys22284 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 132) (flagsPresent _)
-      (flagsPresent _) witnesses22284 keys22284 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 131)
+    [(EN.Certificate.SharedKeys.v21472, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove226), (EN.Certificate.SharedKeys.v34579, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove849)] (by checked_rfl)
 
 noncomputable def representative22284 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 132), keys22284, rep22284⟩
-
-noncomputable def keys22285 : List PatternKey := [⟨7, 48823, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22285 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33253, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40431, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22285 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 133) =
-    some keys22285 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 133) (flagsPresent _)
-      (flagsPresent _) witnesses22285 keys22285 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 132)
+    [(EN.Certificate.SharedKeys.v33232, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40415, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22285 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 133), keys22285, rep22285⟩
-
-noncomputable def keys22286 : List PatternKey := [⟨7, 48823, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22286 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33243, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40423, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22286 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 134) =
-    some keys22286 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 134) (flagsPresent _)
-      (flagsPresent _) witnesses22286 keys22286 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 133)
+    [(EN.Certificate.SharedKeys.v33253, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40431, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22286 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 134), keys22286, rep22286⟩
-
-noncomputable def keys22287 : List PatternKey := [⟨7, 48823, 5, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22287 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33270, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40440, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22287 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 135) =
-    some keys22287 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 135) (flagsPresent _)
-      (flagsPresent _) witnesses22287 keys22287 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 134)
+    [(EN.Certificate.SharedKeys.v33243, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40423, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22287 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 135), keys22287, rep22287⟩
-
-noncomputable def keys22288 : List PatternKey := [⟨7, 48823, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22288 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33277, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40445, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22288 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 136) =
-    some keys22288 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 136) (flagsPresent _)
-      (flagsPresent _) witnesses22288 keys22288 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 135)
+    [(EN.Certificate.SharedKeys.v33270, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40440, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22288 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 136), keys22288, rep22288⟩
-
-noncomputable def keys22289 : List PatternKey := [⟨7, 48823, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22289 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33279, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40447, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22289 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 137) =
-    some keys22289 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 137) (flagsPresent _)
-      (flagsPresent _) witnesses22289 keys22289 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 136)
+    [(EN.Certificate.SharedKeys.v33277, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40445, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22289 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 137), keys22289, rep22289⟩
-
-noncomputable def keys22290 : List PatternKey := [⟨7, 48823, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22290 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33280, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40449, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22290 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 138) =
-    some keys22290 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 138) (flagsPresent _)
-      (flagsPresent _) witnesses22290 keys22290 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 137)
+    [(EN.Certificate.SharedKeys.v33279, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40447, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22290 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 138), keys22290, rep22290⟩
-
-noncomputable def keys22291 : List PatternKey := [⟨7, 48823, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22291 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33283, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40451, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22291 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 139) =
-    some keys22291 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 139) (flagsPresent _)
-      (flagsPresent _) witnesses22291 keys22291 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 138)
+    [(EN.Certificate.SharedKeys.v33280, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40449, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22291 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 139), keys22291, rep22291⟩
-
-noncomputable def keys22292 : List PatternKey := [⟨7, 48823, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114491, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22292 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33281, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40448, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)]
-
-theorem rep22292 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 140) =
-    some keys22292 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 140) (flagsPresent _)
-      (flagsPresent _) witnesses22292 keys22292 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 139)
+    [(EN.Certificate.SharedKeys.v33283, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40451, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22292 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 140), keys22292, rep22292⟩
-
-noncomputable def keys22293 : List PatternKey := [⟨7, 48831, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 0, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22293 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33746, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40508, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22293 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 141) =
-    some keys22293 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 141) (flagsPresent _)
-      (flagsPresent _) witnesses22293 keys22293 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 140)
+    [(EN.Certificate.SharedKeys.v33281, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove237), (EN.Certificate.SharedKeys.v40448, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove858)] (by checked_rfl)
 
 noncomputable def representative22293 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 141), keys22293, rep22293⟩
-
-noncomputable def keys22294 : List PatternKey := [⟨7, 48831, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22294 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33769, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40524, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22294 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 142) =
-    some keys22294 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 142) (flagsPresent _)
-      (flagsPresent _) witnesses22294 keys22294 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 141)
+    [(EN.Certificate.SharedKeys.v33746, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40508, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22294 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 142), keys22294, rep22294⟩
-
-noncomputable def keys22295 : List PatternKey := [⟨7, 48831, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22295 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33758, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40516, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22295 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 143) =
-    some keys22295 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 143) (flagsPresent _)
-      (flagsPresent _) witnesses22295 keys22295 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 142)
+    [(EN.Certificate.SharedKeys.v33769, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40524, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22295 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 143), keys22295, rep22295⟩
-
-noncomputable def keys22296 : List PatternKey := [⟨7, 48831, 5, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22296 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33796, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40531, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22296 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 144) =
-    some keys22296 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 144) (flagsPresent _)
-      (flagsPresent _) witnesses22296 keys22296 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 143)
+    [(EN.Certificate.SharedKeys.v33758, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40516, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22296 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 144), keys22296, rep22296⟩
-
-noncomputable def keys22297 : List PatternKey := [⟨7, 48831, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22297 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33779, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40516, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove863)]
-
-theorem rep22297 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 145) =
-    some keys22297 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 145) (flagsPresent _)
-      (flagsPresent _) witnesses22297 keys22297 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 144)
+    [(EN.Certificate.SharedKeys.v33796, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40531, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22297 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 145), keys22297, rep22297⟩
-
-noncomputable def keys22298 : List PatternKey := [⟨7, 48831, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22298 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33803, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40535, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22298 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 146) =
-    some keys22298 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 146) (flagsPresent _)
-      (flagsPresent _) witnesses22298 keys22298 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 145)
+    [(EN.Certificate.SharedKeys.v33779, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40516, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove863)] (by checked_rfl)
 
 noncomputable def representative22298 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 146), keys22298, rep22298⟩
-
-noncomputable def keys22299 : List PatternKey := [⟨7, 48831, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22299 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33805, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40537, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22299 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 147) =
-    some keys22299 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 147) (flagsPresent _)
-      (flagsPresent _) witnesses22299 keys22299 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 146)
+    [(EN.Certificate.SharedKeys.v33803, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40535, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22299 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 147), keys22299, rep22299⟩
-
-noncomputable def keys22300 : List PatternKey := [⟨7, 48831, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22300 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33806, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40539, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22300 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 148) =
-    some keys22300 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 148) (flagsPresent _)
-      (flagsPresent _) witnesses22300 keys22300 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 147)
+    [(EN.Certificate.SharedKeys.v33805, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40537, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22300 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 148), keys22300, rep22300⟩
-
-noncomputable def keys22301 : List PatternKey := [⟨7, 48831, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22301 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33809, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40539, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove863)]
-
-theorem rep22301 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 149) =
-    some keys22301 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 149) (flagsPresent _)
-      (flagsPresent _) witnesses22301 keys22301 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 148)
+    [(EN.Certificate.SharedKeys.v33806, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40539, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22301 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 149), keys22301, rep22301⟩
-
-noncomputable def keys22302 : List PatternKey := [⟨7, 48831, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114495, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22302 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v33807, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)]
-
-theorem rep22302 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 150) =
-    some keys22302 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 150) (flagsPresent _)
-      (flagsPresent _) witnesses22302 keys22302 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 149)
+    [(EN.Certificate.SharedKeys.v33809, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40539, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove863)] (by checked_rfl)
 
 noncomputable def representative22302 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 150), keys22302, rep22302⟩
-
-noncomputable def keys22303 : List PatternKey := [⟨7, 48893, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22303 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34105, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40658, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22303 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 151) =
-    some keys22303 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 151) (flagsPresent _)
-      (flagsPresent _) witnesses22303 keys22303 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 150)
+    [(EN.Certificate.SharedKeys.v33807, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove239), (EN.Certificate.SharedKeys.v40538, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove862)] (by checked_rfl)
 
 noncomputable def representative22303 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 151), keys22303, rep22303⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 151)
+    [(EN.Certificate.SharedKeys.v34105, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40658, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -3383,549 +889,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22304 : List PatternKey := [⟨7, 48893, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22304 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34122, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40674, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove875)]
-
-theorem rep22304 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 152) =
-    some keys22304 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 152) (flagsPresent _)
-      (flagsPresent _) witnesses22304 keys22304 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22304 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 152), keys22304, rep22304⟩
-
-noncomputable def keys22305 : List PatternKey := [⟨7, 48893, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22305 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34121, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40666, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove875)]
-
-theorem rep22305 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 153) =
-    some keys22305 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 153) (flagsPresent _)
-      (flagsPresent _) witnesses22305 keys22305 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 152)
+    [(EN.Certificate.SharedKeys.v34122, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40674, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove875)] (by checked_rfl)
 
 noncomputable def representative22305 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 153), keys22305, rep22305⟩
-
-noncomputable def keys22306 : List PatternKey := [⟨7, 48893, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22306 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34124, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40676, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22306 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 154) =
-    some keys22306 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 154) (flagsPresent _)
-      (flagsPresent _) witnesses22306 keys22306 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 153)
+    [(EN.Certificate.SharedKeys.v34121, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40666, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove875)] (by checked_rfl)
 
 noncomputable def representative22306 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 154), keys22306, rep22306⟩
-
-noncomputable def keys22307 : List PatternKey := [⟨7, 48893, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22307 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34117, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40671, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22307 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 155) =
-    some keys22307 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 155) (flagsPresent _)
-      (flagsPresent _) witnesses22307 keys22307 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 154)
+    [(EN.Certificate.SharedKeys.v34124, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40676, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22307 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 155), keys22307, rep22307⟩
-
-noncomputable def keys22308 : List PatternKey := [⟨7, 48893, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22308 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34120, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40673, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22308 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 156) =
-    some keys22308 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 156) (flagsPresent _)
-      (flagsPresent _) witnesses22308 keys22308 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 155)
+    [(EN.Certificate.SharedKeys.v34117, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40671, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22308 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 156), keys22308, rep22308⟩
-
-noncomputable def keys22309 : List PatternKey := [⟨7, 48893, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22309 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34118, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40663, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22309 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 157) =
-    some keys22309 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 157) (flagsPresent _)
-      (flagsPresent _) witnesses22309 keys22309 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 156)
+    [(EN.Certificate.SharedKeys.v34120, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40673, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22309 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 157), keys22309, rep22309⟩
-
-noncomputable def keys22310 : List PatternKey := [⟨7, 48893, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22310 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34125, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40678, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22310 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 158) =
-    some keys22310 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 158) (flagsPresent _)
-      (flagsPresent _) witnesses22310 keys22310 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 157)
+    [(EN.Certificate.SharedKeys.v34118, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40663, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22310 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 158), keys22310, rep22310⟩
-
-noncomputable def keys22311 : List PatternKey := [⟨7, 48893, 2, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22311 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34128, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40680, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22311 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 159) =
-    some keys22311 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 159) (flagsPresent _)
-      (flagsPresent _) witnesses22311 keys22311 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 158)
+    [(EN.Certificate.SharedKeys.v34125, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40678, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22311 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 159), keys22311, rep22311⟩
-
-noncomputable def keys22312 : List PatternKey := [⟨7, 48893, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114557, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22312 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34126, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40677, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)]
-
-theorem rep22312 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 160) =
-    some keys22312 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 160) (flagsPresent _)
-      (flagsPresent _) witnesses22312 keys22312 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 159)
+    [(EN.Certificate.SharedKeys.v34128, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40680, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22312 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 160), keys22312, rep22312⟩
-
-noncomputable def keys22313 : List PatternKey := [⟨7, 49087, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 0, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22313 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34526, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40764, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22313 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 161) =
-    some keys22313 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 161) (flagsPresent _)
-      (flagsPresent _) witnesses22313 keys22313 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 160)
+    [(EN.Certificate.SharedKeys.v34126, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove250), (EN.Certificate.SharedKeys.v40677, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove877)] (by checked_rfl)
 
 noncomputable def representative22313 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 161), keys22313, rep22313⟩
-
-noncomputable def keys22314 : List PatternKey := [⟨7, 49087, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22314 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34546, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40792, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22314 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 162) =
-    some keys22314 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 162) (flagsPresent _)
-      (flagsPresent _) witnesses22314 keys22314 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 161)
+    [(EN.Certificate.SharedKeys.v34526, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40764, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22314 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 162), keys22314, rep22314⟩
-
-noncomputable def keys22315 : List PatternKey := [⟨7, 49087, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22315 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34536, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40783, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22315 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 163) =
-    some keys22315 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 163) (flagsPresent _)
-      (flagsPresent _) witnesses22315 keys22315 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 162)
+    [(EN.Certificate.SharedKeys.v34546, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40792, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22315 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 163), keys22315, rep22315⟩
-
-noncomputable def keys22316 : List PatternKey := [⟨7, 49087, 5, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22316 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34563, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40802, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22316 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 164) =
-    some keys22316 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 164) (flagsPresent _)
-      (flagsPresent _) witnesses22316 keys22316 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 163)
+    [(EN.Certificate.SharedKeys.v34536, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40783, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22316 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 164), keys22316, rep22316⟩
-
-noncomputable def keys22317 : List PatternKey := [⟨7, 49087, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22317 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34547, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove254), (EN.Certificate.SharedKeys.v40774, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22317 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 165) =
-    some keys22317 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 165) (flagsPresent _)
-      (flagsPresent _) witnesses22317 keys22317 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 164)
+    [(EN.Certificate.SharedKeys.v34563, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40802, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22317 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 165), keys22317, rep22317⟩
-
-noncomputable def keys22318 : List PatternKey := [⟨7, 49087, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22318 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34569, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40813, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22318 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 166) =
-    some keys22318 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 166) (flagsPresent _)
-      (flagsPresent _) witnesses22318 keys22318 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 165)
+    [(EN.Certificate.SharedKeys.v34547, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove254), (EN.Certificate.SharedKeys.v40774, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22318 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 166), keys22318, rep22318⟩
-
-noncomputable def keys22319 : List PatternKey := [⟨7, 49087, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22319 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34572, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40815, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22319 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 167) =
-    some keys22319 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 167) (flagsPresent _)
-      (flagsPresent _) witnesses22319 keys22319 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 166)
+    [(EN.Certificate.SharedKeys.v34569, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40813, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22319 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 167), keys22319, rep22319⟩
-
-noncomputable def keys22320 : List PatternKey := [⟨7, 49087, 7, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22320 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34570, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40808, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22320 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 168) =
-    some keys22320 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 168) (flagsPresent _)
-      (flagsPresent _) witnesses22320 keys22320 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 167)
+    [(EN.Certificate.SharedKeys.v34572, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40815, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22320 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 168), keys22320, rep22320⟩
-
-noncomputable def keys22321 : List PatternKey := [⟨7, 49087, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22321 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34573, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40819, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22321 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 169) =
-    some keys22321 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 169) (flagsPresent _)
-      (flagsPresent _) witnesses22321 keys22321 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 168)
+    [(EN.Certificate.SharedKeys.v34570, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40808, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22321 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 169), keys22321, rep22321⟩
-
-noncomputable def keys22322 : List PatternKey := [⟨7, 49087, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22322 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34576, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40817, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22322 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 170) =
-    some keys22322 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 170) (flagsPresent _)
-      (flagsPresent _) witnesses22322 keys22322 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 169)
+    [(EN.Certificate.SharedKeys.v34573, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40819, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22322 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 170), keys22322, rep22322⟩
-
-noncomputable def keys22323 : List PatternKey := [⟨7, 49087, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114559, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22323 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34574, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40816, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)]
-
-theorem rep22323 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 171) =
-    some keys22323 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 171) (flagsPresent _)
-      (flagsPresent _) witnesses22323 keys22323 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 170)
+    [(EN.Certificate.SharedKeys.v34576, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40817, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22323 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 171), keys22323, rep22323⟩
-
-noncomputable def keys22324 : List PatternKey := [⟨6, 2015, 0, 6, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22324 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11282, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22324 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 172) =
-    some keys22324 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 172) (flagsPresent _)
-      (flagsPresent _) witnesses22324 keys22324 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 171)
+    [(EN.Certificate.SharedKeys.v34574, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0001.maskMove253), (EN.Certificate.SharedKeys.v40816, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0006.maskMove880)] (by checked_rfl)
 
 noncomputable def representative22324 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 172), keys22324, rep22324⟩
-
-noncomputable def keys22325 : List PatternKey := [⟨7, 59063, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 12, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22325 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34868, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39337, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22325 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 173) =
-    some keys22325 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 173) (flagsPresent _)
-      (flagsPresent _) witnesses22325 keys22325 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 172)
+    [(EN.Certificate.SharedKeys.v11282, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22325 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 173), keys22325, rep22325⟩
-
-noncomputable def keys22326 : List PatternKey := [⟨6, 2015, 2, 6, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22326 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11361, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22326 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 174) =
-    some keys22326 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 174) (flagsPresent _)
-      (flagsPresent _) witnesses22326 keys22326 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 173)
+    [(EN.Certificate.SharedKeys.v34868, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39337, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22326 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 174), keys22326, rep22326⟩
-
-noncomputable def keys22327 : List PatternKey := [⟨7, 59063, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22327 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34887, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39333, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22327 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 175) =
-    some keys22327 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 175) (flagsPresent _)
-      (flagsPresent _) witnesses22327 keys22327 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 174)
+    [(EN.Certificate.SharedKeys.v11361, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22327 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 175), keys22327, rep22327⟩
-
-noncomputable def keys22328 : List PatternKey := [⟨6, 2015, 1, 6, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22328 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11321, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22328 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 176) =
-    some keys22328 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 176) (flagsPresent _)
-      (flagsPresent _) witnesses22328 keys22328 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 175)
+    [(EN.Certificate.SharedKeys.v34887, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39333, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22328 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 176), keys22328, rep22328⟩
-
-noncomputable def keys22329 : List PatternKey := [⟨7, 59063, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22329 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34875, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39340, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22329 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 177) =
-    some keys22329 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 177) (flagsPresent _)
-      (flagsPresent _) witnesses22329 keys22329 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 176)
+    [(EN.Certificate.SharedKeys.v11321, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22329 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 177), keys22329, rep22329⟩
-
-noncomputable def keys22330 : List PatternKey := [⟨6, 2015, 4, 6, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22330 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11402, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22330 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 178) =
-    some keys22330 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 178) (flagsPresent _)
-      (flagsPresent _) witnesses22330 keys22330 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 177)
+    [(EN.Certificate.SharedKeys.v34875, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39340, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22330 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 178), keys22330, rep22330⟩
-
-noncomputable def keys22331 : List PatternKey := [⟨7, 59063, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22331 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34881, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39315, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22331 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 179) =
-    some keys22331 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 179) (flagsPresent _)
-      (flagsPresent _) witnesses22331 keys22331 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 178)
+    [(EN.Certificate.SharedKeys.v11402, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22331 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 179), keys22331, rep22331⟩
-
-noncomputable def keys22332 : List PatternKey := [⟨6, 2015, 6, 6, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22332 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11422, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22332 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 180) =
-    some keys22332 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 180) (flagsPresent _)
-      (flagsPresent _) witnesses22332 keys22332 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 179)
+    [(EN.Certificate.SharedKeys.v34881, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39315, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22332 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 180), keys22332, rep22332⟩
-
-noncomputable def keys22333 : List PatternKey := [⟨7, 59063, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22333 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34896, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39342, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22333 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 181) =
-    some keys22333 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 181) (flagsPresent _)
-      (flagsPresent _) witnesses22333 keys22333 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 180)
+    [(EN.Certificate.SharedKeys.v11422, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22333 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 181), keys22333, rep22333⟩
-
-noncomputable def keys22334 : List PatternKey := [⟨6, 2015, 6, 8, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22334 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11435, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22334 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 182) =
-    some keys22334 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 182) (flagsPresent _)
-      (flagsPresent _) witnesses22334 keys22334 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 181)
+    [(EN.Certificate.SharedKeys.v34896, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39342, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22334 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 182), keys22334, rep22334⟩
-
-noncomputable def keys22335 : List PatternKey := [⟨7, 59063, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22335 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34893, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39322, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22335 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 183) =
-    some keys22335 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 183) (flagsPresent _)
-      (flagsPresent _) witnesses22335 keys22335 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 182)
+    [(EN.Certificate.SharedKeys.v11435, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22335 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 183), keys22335, rep22335⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 183)
+    [(EN.Certificate.SharedKeys.v34893, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39322, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
@@ -3942,549 +1032,133 @@ set_option maxHeartbeats 20000000
 
 open EN.Certificate.ReplayGluingRows.Block345
 
-noncomputable def keys22336 : List PatternKey := [⟨6, 2015, 6, 9, #[0, 0, 0, 0, 0, 1]⟩]
-
-noncomputable def witnesses22336 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v11442, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)]
-
-theorem rep22336 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 184) =
-    some keys22336 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 184) (flagsPresent _)
-      (flagsPresent _) witnesses22336 keys22336 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
-
 noncomputable def representative22336 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 184), keys22336, rep22336⟩
-
-noncomputable def keys22337 : List PatternKey := [⟨7, 59063, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 15, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22337 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34898, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39343, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22337 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 185) =
-    some keys22337 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 185) (flagsPresent _)
-      (flagsPresent _) witnesses22337 keys22337 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 184)
+    [(EN.Certificate.SharedKeys.v11442, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0000.maskMove22)] (by checked_rfl)
 
 noncomputable def representative22337 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 185), keys22337, rep22337⟩
-
-noncomputable def keys22338 : List PatternKey := [⟨7, 59063, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114042, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22338 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v34900, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39328, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)]
-
-theorem rep22338 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 186) =
-    some keys22338 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 186) (flagsPresent _)
-      (flagsPresent _) witnesses22338 keys22338 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 185)
+    [(EN.Certificate.SharedKeys.v34898, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39343, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22338 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 186), keys22338, rep22338⟩
-
-noncomputable def keys22339 : List PatternKey := [⟨7, 59071, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22339 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35093, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41466, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22339 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 187) =
-    some keys22339 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 187) (flagsPresent _)
-      (flagsPresent _) witnesses22339 keys22339 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 186)
+    [(EN.Certificate.SharedKeys.v34900, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove336), (EN.Certificate.SharedKeys.v39328, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1001)] (by checked_rfl)
 
 noncomputable def representative22339 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 187), keys22339, rep22339⟩
-
-noncomputable def keys22340 : List PatternKey := [⟨7, 59071, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22340 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35120, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41476, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)]
-
-theorem rep22340 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 188) =
-    some keys22340 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 188) (flagsPresent _)
-      (flagsPresent _) witnesses22340 keys22340 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 187)
+    [(EN.Certificate.SharedKeys.v35093, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41466, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22340 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 188), keys22340, rep22340⟩
-
-noncomputable def keys22341 : List PatternKey := [⟨7, 59071, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22341 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35101, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41475, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1005)]
-
-theorem rep22341 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 189) =
-    some keys22341 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 189) (flagsPresent _)
-      (flagsPresent _) witnesses22341 keys22341 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 188)
+    [(EN.Certificate.SharedKeys.v35120, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41476, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1006)] (by checked_rfl)
 
 noncomputable def representative22341 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 189), keys22341, rep22341⟩
-
-noncomputable def keys22342 : List PatternKey := [⟨7, 59071, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22342 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35108, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41478, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)]
-
-theorem rep22342 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 190) =
-    some keys22342 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 190) (flagsPresent _)
-      (flagsPresent _) witnesses22342 keys22342 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 189)
+    [(EN.Certificate.SharedKeys.v35101, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41475, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1005)] (by checked_rfl)
 
 noncomputable def representative22342 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 190), keys22342, rep22342⟩
-
-noncomputable def keys22343 : List PatternKey := [⟨7, 59071, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22343 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35114, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41474, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22343 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 191) =
-    some keys22343 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 191) (flagsPresent _)
-      (flagsPresent _) witnesses22343 keys22343 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 190)
+    [(EN.Certificate.SharedKeys.v35108, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41478, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1007)] (by checked_rfl)
 
 noncomputable def representative22343 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 191), keys22343, rep22343⟩
-
-noncomputable def keys22344 : List PatternKey := [⟨7, 59071, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22344 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35129, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41483, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22344 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 192) =
-    some keys22344 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 192) (flagsPresent _)
-      (flagsPresent _) witnesses22344 keys22344 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 191)
+    [(EN.Certificate.SharedKeys.v35114, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41474, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22344 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 192), keys22344, rep22344⟩
-
-noncomputable def keys22345 : List PatternKey := [⟨7, 59071, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 9, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22345 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35126, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41484, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22345 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 193) =
-    some keys22345 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 193) (flagsPresent _)
-      (flagsPresent _) witnesses22345 keys22345 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 192)
+    [(EN.Certificate.SharedKeys.v35129, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41483, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22345 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 193), keys22345, rep22345⟩
-
-noncomputable def keys22346 : List PatternKey := [⟨7, 59071, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 9, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22346 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35131, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41488, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22346 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 194) =
-    some keys22346 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 194) (flagsPresent _)
-      (flagsPresent _) witnesses22346 keys22346 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 193)
+    [(EN.Certificate.SharedKeys.v35126, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41484, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22346 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 194), keys22346, rep22346⟩
-
-noncomputable def keys22347 : List PatternKey := [⟨7, 59071, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120639, 9, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22347 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35133, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41486, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)]
-
-theorem rep22347 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 195) =
-    some keys22347 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 195) (flagsPresent _)
-      (flagsPresent _) witnesses22347 keys22347 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 194)
+    [(EN.Certificate.SharedKeys.v35131, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41488, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22347 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 195), keys22347, rep22347⟩
-
-noncomputable def keys22348 : List PatternKey := [⟨7, 59133, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22348 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35295, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41592, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22348 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 196) =
-    some keys22348 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 196) (flagsPresent _)
-      (flagsPresent _) witnesses22348 keys22348 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 195)
+    [(EN.Certificate.SharedKeys.v35133, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove339), (EN.Certificate.SharedKeys.v41486, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1004)] (by checked_rfl)
 
 noncomputable def representative22348 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 196), keys22348, rep22348⟩
-
-noncomputable def keys22349 : List PatternKey := [⟨7, 59133, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22349 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35320, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41619, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22349 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 197) =
-    some keys22349 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 197) (flagsPresent _)
-      (flagsPresent _) witnesses22349 keys22349 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 196)
+    [(EN.Certificate.SharedKeys.v35295, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41592, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22349 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 197), keys22349, rep22349⟩
-
-noncomputable def keys22350 : List PatternKey := [⟨7, 59133, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22350 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35318, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41601, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22350 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 198) =
-    some keys22350 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 198) (flagsPresent _)
-      (flagsPresent _) witnesses22350 keys22350 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 197)
+    [(EN.Certificate.SharedKeys.v35320, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41619, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22350 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 198), keys22350, rep22350⟩
-
-noncomputable def keys22351 : List PatternKey := [⟨7, 59133, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 5, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22351 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35319, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41626, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)]
-
-theorem rep22351 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 199) =
-    some keys22351 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 199) (flagsPresent _)
-      (flagsPresent _) witnesses22351 keys22351 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 198)
+    [(EN.Certificate.SharedKeys.v35318, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41601, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22351 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 199), keys22351, rep22351⟩
-
-noncomputable def keys22352 : List PatternKey := [⟨7, 59133, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22352 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35316, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41625, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22352 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 200) =
-    some keys22352 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 200) (flagsPresent _)
-      (flagsPresent _) witnesses22352 keys22352 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 199)
+    [(EN.Certificate.SharedKeys.v35319, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41626, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1015)] (by checked_rfl)
 
 noncomputable def representative22352 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 200), keys22352, rep22352⟩
-
-noncomputable def keys22353 : List PatternKey := [⟨7, 59133, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22353 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35303, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41618, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22353 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 201) =
-    some keys22353 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 201) (flagsPresent _)
-      (flagsPresent _) witnesses22353 keys22353 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 200)
+    [(EN.Certificate.SharedKeys.v35316, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41625, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22353 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 201), keys22353, rep22353⟩
-
-noncomputable def keys22354 : List PatternKey := [⟨7, 59133, 3, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22354 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35310, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41598, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22354 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 202) =
-    some keys22354 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 202) (flagsPresent _)
-      (flagsPresent _) witnesses22354 keys22354 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 201)
+    [(EN.Certificate.SharedKeys.v35303, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41618, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22354 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 202), keys22354, rep22354⟩
-
-noncomputable def keys22355 : List PatternKey := [⟨7, 59133, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 5, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22355 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35322, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41628, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22355 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 203) =
-    some keys22355 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 203) (flagsPresent _)
-      (flagsPresent _) witnesses22355 keys22355 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 202)
+    [(EN.Certificate.SharedKeys.v35310, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41598, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22355 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 203), keys22355, rep22355⟩
-
-noncomputable def keys22356 : List PatternKey := [⟨7, 59133, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120701, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22356 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35324, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41630, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)]
-
-theorem rep22356 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 204) =
-    some keys22356 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 204) (flagsPresent _)
-      (flagsPresent _) witnesses22356 keys22356 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 203)
+    [(EN.Certificate.SharedKeys.v35322, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41628, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22356 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 204), keys22356, rep22356⟩
-
-noncomputable def keys22357 : List PatternKey := [⟨7, 59327, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 0, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22357 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35540, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41736, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22357 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 205) =
-    some keys22357 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 205) (flagsPresent _)
-      (flagsPresent _) witnesses22357 keys22357 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 204)
+    [(EN.Certificate.SharedKeys.v35324, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove348), (EN.Certificate.SharedKeys.v41630, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1016)] (by checked_rfl)
 
 noncomputable def representative22357 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 205), keys22357, rep22357⟩
-
-noncomputable def keys22358 : List PatternKey := [⟨7, 59327, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22358 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35561, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41782, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22358 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 206) =
-    some keys22358 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 206) (flagsPresent _)
-      (flagsPresent _) witnesses22358 keys22358 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 205)
+    [(EN.Certificate.SharedKeys.v35540, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41736, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22358 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 206), keys22358, rep22358⟩
-
-noncomputable def keys22359 : List PatternKey := [⟨7, 59327, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22359 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35547, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41761, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22359 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 207) =
-    some keys22359 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 207) (flagsPresent _)
-      (flagsPresent _) witnesses22359 keys22359 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 206)
+    [(EN.Certificate.SharedKeys.v35561, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41782, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22359 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 207), keys22359, rep22359⟩
-
-noncomputable def keys22360 : List PatternKey := [⟨7, 59327, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 5, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22360 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35555, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41791, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22360 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 208) =
-    some keys22360 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 208) (flagsPresent _)
-      (flagsPresent _) witnesses22360 keys22360 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 207)
+    [(EN.Certificate.SharedKeys.v35547, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41761, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22360 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 208), keys22360, rep22360⟩
-
-noncomputable def keys22361 : List PatternKey := [⟨7, 59327, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22361 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35555, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove353), (EN.Certificate.SharedKeys.v41749, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22361 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 209) =
-    some keys22361 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 209) (flagsPresent _)
-      (flagsPresent _) witnesses22361 keys22361 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 208)
+    [(EN.Certificate.SharedKeys.v35555, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41791, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22361 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 209), keys22361, rep22361⟩
-
-noncomputable def keys22362 : List PatternKey := [⟨7, 59327, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22362 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35571, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41812, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22362 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 210) =
-    some keys22362 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 210) (flagsPresent _)
-      (flagsPresent _) witnesses22362 keys22362 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 209)
+    [(EN.Certificate.SharedKeys.v35555, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove353), (EN.Certificate.SharedKeys.v41749, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22362 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 210), keys22362, rep22362⟩
-
-noncomputable def keys22363 : List PatternKey := [⟨7, 59327, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 9, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22363 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35568, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41813, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22363 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 211) =
-    some keys22363 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 211) (flagsPresent _)
-      (flagsPresent _) witnesses22363 keys22363 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 210)
+    [(EN.Certificate.SharedKeys.v35571, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41812, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22363 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 211), keys22363, rep22363⟩
-
-noncomputable def keys22364 : List PatternKey := [⟨7, 59327, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22364 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35568, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove353), (EN.Certificate.SharedKeys.v41799, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22364 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 212) =
-    some keys22364 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 212) (flagsPresent _)
-      (flagsPresent _) witnesses22364 keys22364 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 211)
+    [(EN.Certificate.SharedKeys.v35568, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41813, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22364 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 212), keys22364, rep22364⟩
-
-noncomputable def keys22365 : List PatternKey := [⟨7, 59327, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 9, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22365 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35573, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41817, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22365 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 213) =
-    some keys22365 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 213) (flagsPresent _)
-      (flagsPresent _) witnesses22365 keys22365 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 212)
+    [(EN.Certificate.SharedKeys.v35568, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove353), (EN.Certificate.SharedKeys.v41799, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22365 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 213), keys22365, rep22365⟩
-
-noncomputable def keys22366 : List PatternKey := [⟨7, 59327, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120703, 9, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22366 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v35575, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41815, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)]
-
-theorem rep22366 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 214) =
-    some keys22366 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 214) (flagsPresent _)
-      (flagsPresent _) witnesses22366 keys22366 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 213)
+    [(EN.Certificate.SharedKeys.v35573, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41817, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22366 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 214), keys22366, rep22366⟩
-
-noncomputable def keys22367 : List PatternKey := [⟨7, 114042, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122746, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
-
-noncomputable def witnesses22367 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v39286, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42354, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1054)]
-
-theorem rep22367 : VerifiedFlagAction.gluing (present := flagsPresent) (blockIndex 127, blockIndex 215) =
-    some keys22367 := by
-  have h : treeMaskGluingCellOK block root (blockIndex 127) (blockIndex 215) (flagsPresent _)
-      (flagsPresent _) witnesses22367 keys22367 = true := by decide +kernel
-  obtain ⟨F, G, hf, hg, he⟩ := treeMaskGluingCellOK_sound block root rootTree _ _ _ _ _ _ h
-  rw [decodeFlag_eq_prepared _ _ (flagsPresent _)] at hf hg
-  cases Option.some.inj hf
-  cases Option.some.inj hg
-  exact he
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 214)
+    [(EN.Certificate.SharedKeys.v35575, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0002.maskMove352), (EN.Certificate.SharedKeys.v41815, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0007.maskMove1018)] (by checked_rfl)
 
 noncomputable def representative22367 : VerifiedFlagAction.Representative block root flagsPresent :=
-  ⟨(blockIndex 127, blockIndex 215), keys22367, rep22367⟩
+  treeMaskRepresentative block root rootTree flagsPresent (blockIndex 127) (blockIndex 215)
+    [(EN.Certificate.SharedKeys.v39286, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0003.maskMove402), (EN.Certificate.SharedKeys.v42354, EN.Certificate.ReplayFlagActions.Block345.MaskMoves.Part0008.maskMove1054)] (by checked_rfl)
 
 noncomputable def representativesPart :
     Array (VerifiedFlagAction.Representative block root flagsPresent) :=
