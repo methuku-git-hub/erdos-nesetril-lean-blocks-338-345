@@ -1,0 +1,36 @@
+name: Prepare checked coefficient merges
+on:
+  push:
+    branches: [prepare-merge-plans-20261213]
+    paths: ['.github/workflows/prepare-merge-plans.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the pinned generator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean
+          ref: 23a057ef5fab05639f4bc0c05cab3218e82596f4
+          sparse-checkout: merge-checks
+          path: tools
+          persist-credentials: false
+      - name: Fetch the original block package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 038fc2a4b456ea1cba62990372000f853b6013ba
+          path: package
+          persist-credentials: false
+      - name: Reproduce the checked source digest
+        run: python3 -u tools/merge-checks/stage.py
+      - name: Publish the prepared package on its own branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          remote=$(git -C package remote get-url origin)
+          test "${remote%.git}" = "https://github.com/$GITHUB_REPOSITORY"
+          git -C package -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/palomar-merge-plans-20261213
