@@ -2,8 +2,6 @@ module
 public import EN.Certificate.ReplaySquareRows.Block340Input
 public import EN.Certificate.ReplayMatrixTiles
 public import ENReplay.Matrix.Block340.B000
-public import ENReplay.Matrix.Block340.B001
-public import ENReplay.Matrix.Block340.B002
 
 @[expose] public section
 
