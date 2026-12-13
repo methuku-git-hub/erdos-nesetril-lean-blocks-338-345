@@ -1,0 +1,36 @@
+name: Prepare verified flag-action proofs
+on:
+  push:
+    branches: [prepare-routes-20261213]
+    paths: ['.github/workflows/prepare-routes.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the pinned generator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: methuku-git-hub/erdos-nesetril-lean
+          ref: 9b427e6b4fa77e791729536364c74937dccb3f08
+          sparse-checkout: route-checks
+          path: tools
+          persist-credentials: false
+      - name: Fetch the original block package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6d7de4d670434b628d1356baa43c79f716c9976d
+          path: package
+          persist-credentials: false
+      - name: Reproduce the checked source digest
+        run: python3 -u tools/route-checks/stage.py
+      - name: Publish the prepared package on its own branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          remote=$(git -C package remote get-url origin)
+          test "${remote%.git}" = "https://github.com/$GITHUB_REPOSITORY"
+          git -C package -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/palomar-routes-20261213
