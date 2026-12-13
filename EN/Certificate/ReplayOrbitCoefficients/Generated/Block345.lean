@@ -4,6 +4,7 @@ public import EN.Certificate.ReplayOrbitCoefficients
 public import EN.Certificate.ReplayVerifiedBlock.Block345
 
 @[expose] public section
+noncomputable section
 
 namespace EN.Certificate.ReplayOrbitCoefficients.Generated.Block345
 

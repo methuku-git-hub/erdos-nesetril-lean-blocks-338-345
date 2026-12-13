@@ -1,14 +1,14 @@
 module
 
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part000
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part001
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part002
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part003
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part004
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part005
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part006
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part007
-public import EN.Certificate.ReplayFlagActions.Block338.Action0Part008
+public import ENReplay.Batches.FlagBlock338Action0Part.B0000
+
+
+
+
+
+
+
+
 
 @[expose] public section
 

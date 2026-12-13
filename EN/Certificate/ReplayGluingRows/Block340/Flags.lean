@@ -1,15 +1,15 @@
 module
 
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent000
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent001
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent002
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent003
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent004
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent005
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent006
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent007
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent008
-public import EN.Certificate.ReplayGluingRows.Block340.FlagPresent009
+public import ENReplay.Batches.PresentBlock340.B0000
+
+
+
+
+
+
+
+
+
 
 @[expose] public section
 

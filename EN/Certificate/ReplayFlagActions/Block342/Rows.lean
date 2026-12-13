@@ -21,6 +21,7 @@ public import EN.Certificate.ReplayFlagActions.Block342.RouteCoordinates
 public import EN.Certificate.ReplayOrbitRows
 
 @[expose] public section
+noncomputable section
 
 namespace EN.Certificate.ReplayFlagActions.Block342
 

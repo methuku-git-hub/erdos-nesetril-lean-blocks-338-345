@@ -1,49 +1,49 @@
 module
 
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part000
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part001
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part002
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part003
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part004
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part005
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part006
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part007
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part008
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part009
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part010
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part011
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part012
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part013
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part014
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part015
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part016
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part017
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part018
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part019
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part020
-public import EN.Certificate.ReplayFlagActions.Block341.Action0Part021
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part000
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part001
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part002
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part003
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part004
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part005
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part006
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part007
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part008
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part009
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part010
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part011
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part012
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part013
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part014
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part015
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part016
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part017
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part018
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part019
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part020
-public import EN.Certificate.ReplayFlagActions.Block341.Action1Part021
+public import ENReplay.Batches.FlagBlock341Action0Part.B0000
+
+
+
+
+
+
+
+
+
+
+
+public import ENReplay.Batches.FlagBlock341Action0Part.B0001
+
+
+
+
+
+
+
+
+
+public import ENReplay.Batches.FlagBlock341Action1Part.B0000
+
+
+
+
+
+
+
+
+
+
+
+public import ENReplay.Batches.FlagBlock341Action1Part.B0001
+
+
+
+
+
+
+
+
+
 
 @[expose] public section
 

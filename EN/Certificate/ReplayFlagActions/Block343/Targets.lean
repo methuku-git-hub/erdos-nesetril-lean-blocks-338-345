@@ -1,22 +1,18 @@
 module
-
-public import EN.Certificate.ReplayFlagActions.Block343.Targets00
-public import EN.Certificate.ReplayFlagActions.Block343.Targets01
-public import EN.Certificate.ReplayFlagActions.Block343.Targets02
-public import EN.Certificate.ReplayFlagActions.Block343.Targets03
-public import EN.Certificate.ReplayFlagActions.Block343.Targets04
-public import EN.Certificate.ReplayFlagActions.Block343.Targets05
-public import EN.Certificate.ReplayFlagActions.Block343.Targets06
-public import EN.Certificate.ReplayFlagActions.Block343.Targets07
-public import EN.Certificate.ReplayFlagActions.Block343.Targets08
-public import EN.Certificate.ReplayFlagActions.Block343.Targets09
-public import EN.Certificate.ReplayFlagActions.Block343.Targets10
-public import EN.Certificate.ReplayFlagActions.Block343.Targets11
-public import EN.Certificate.ReplayFlagActions.Block343.Targets12
-public import EN.Certificate.ReplayFlagActions.Block343.Targets13
-public import EN.Certificate.ReplayFlagActions.Block343.Targets14
-public import EN.Certificate.ReplayFlagActions.Block343.Targets15
-public import EN.Certificate.ReplayFlagActions.Block343.Targets16
+public import EN.Certificate.ReplayObjectiveWitness
+public import EN.Certificate.ReplayDirectWitness
+public import EN.Certificate.ReplayCompactTargets
+public import EN.Certificate.ReplayMin.Minimum5
+public import EN.Certificate.ReplayMin.Minimum6
+public import EN.Certificate.ReplayCatalogueKeys.Size5Part003
+public import EN.Certificate.ReplayCatalogueKeys.Size6Part007
+public import EN.Certificate.ReplayCatalogueKeys.Size6Part010
+public import EN.Certificate.ReplayCatalogueKeys.Size6Part012
+public import EN.Certificate.ReplayCatalogueKeys.Size6Part013
+public import EN.Certificate.ReplayCompact.Counts6Part016
+public import EN.Certificate.ReplayCompact.Counts6Part017
+public import EN.Certificate.ReplayPreparedTargets
+public import EN.Certificate.ReplayMin.Minimum7
 
 @[expose] public section
 

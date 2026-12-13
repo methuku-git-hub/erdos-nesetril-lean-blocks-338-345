@@ -88,6 +88,7 @@ public import EN.Certificate.ReplayFlagActions.Block345.Routes336
 public import EN.Certificate.ReplayFlagActions.Block345.RouteCoordinates
 
 @[expose] public section
+noncomputable section
 
 namespace EN.Certificate.ReplayFlagActions.Block345
 

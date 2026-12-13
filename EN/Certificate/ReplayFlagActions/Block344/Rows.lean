@@ -79,6 +79,7 @@ public import EN.Certificate.ReplayFlagActions.Block344.Routes300
 public import EN.Certificate.ReplayFlagActions.Block344.RouteCoordinates
 
 @[expose] public section
+noncomputable section
 
 namespace EN.Certificate.ReplayFlagActions.Block344
 

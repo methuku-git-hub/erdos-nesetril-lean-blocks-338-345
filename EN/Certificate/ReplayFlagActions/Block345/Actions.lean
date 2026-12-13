@@ -1,27 +1,27 @@
 module
 
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part000
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part001
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part002
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part003
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part004
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part005
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part006
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part007
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part008
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part009
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part010
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part011
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part012
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part013
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part014
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part015
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part016
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part017
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part018
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part019
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part020
-public import EN.Certificate.ReplayFlagActions.Block345.Action0Part021
+public import ENReplay.Batches.FlagBlock345Action0Part.B0000
+
+
+
+
+
+
+
+
+
+
+
+public import ENReplay.Batches.FlagBlock345Action0Part.B0001
+
+
+
+
+
+
+
+
+
 
 @[expose] public section
 

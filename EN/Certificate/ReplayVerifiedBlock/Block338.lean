@@ -6,6 +6,7 @@ public import EN.Certificate.ReplayFlagActions.Block338.Rows
 public import EN.Certificate.ReplayEitherBlock
 
 @[expose] public section
+noncomputable section
 
 namespace EN.Certificate.ReplayVerifiedBlock.Block338
 

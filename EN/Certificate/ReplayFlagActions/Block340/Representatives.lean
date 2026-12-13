@@ -1,44 +1,45 @@
 module
 
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0000.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0064.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0128.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0192.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0256.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0320.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0384.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0448.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0512.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0576.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0640.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0704.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0768.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0832.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0896.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives0960.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1024.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1088.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1152.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1216.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1280.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1344.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1408.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1472.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1536.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1600.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1664.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1728.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1792.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1856.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1920.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives1984.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives2048.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives2112.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives2176.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives2240.GroupedProofs
-public import EN.Certificate.ReplayFlagActions.Block340.Representatives2304.GroupedProofs
+public import ENReplay.Batches.GroupedProofsBlock340.B0000
+
+
+
+
+
+
+
+public import ENReplay.Batches.GroupedProofsBlock340.B0001
+
+
+
+
+
+
+
+public import ENReplay.Batches.GroupedProofsBlock340.B0002
+
+
+
+
+
+
+
+public import ENReplay.Batches.GroupedProofsBlock340.B0003
+
+
+
+
+
+
+
+public import ENReplay.Batches.GroupedProofsBlock340.B0004
+
+
+
+
 
 @[expose] public section
+noncomputable section
 
 namespace EN.Certificate.ReplayFlagActions.Block340
 
