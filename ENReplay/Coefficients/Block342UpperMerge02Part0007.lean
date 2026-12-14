@@ -2,10 +2,10 @@ module
 public import ENReplay.ReplayPlan338_345
 meta import ENReplay.ReplayLiteral
 meta import ENReplay.KernelRfl
-public import ENReplay.Coefficients.Block342UpperMerge01Part0011
+public import ENReplay.Coefficients.Block342UpperMerge01Part0005
 public import EN.Certificate.ReplayMergePageWindow
 public import ENReplay.Coefficients.Block342UpperMerge01Part0018
-public import ENReplay.Coefficients.Block342UpperMerge01Part0020
+public import ENReplay.Coefficients.Block342UpperMerge00Part0053
 
 public import ENReplay.PrefixCheck338_345
 

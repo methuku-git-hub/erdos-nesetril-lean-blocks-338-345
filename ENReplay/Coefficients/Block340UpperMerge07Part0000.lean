@@ -3,7 +3,7 @@ public import ENReplay.ReplayPlan338_345
 meta import ENReplay.ReplayLiteral
 meta import ENReplay.KernelRfl
 public import ENReplay.Coefficients.Block340UpperMerge06Part0000
-public import ENReplay.Coefficients.Block340UpperMerge02Part0011
+public import ENReplay.Coefficients.Block340UpperMerge02Part0002
 public import EN.Certificate.ReplayMergePageWindow
 
 public import ENReplay.PrefixCheck338_345
@@ -153,7 +153,7 @@ noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(482, 132, 87825855968
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Block340UpperMerge07Part0000Slice000.rows ++ EN.Certificate.ReplayResidualRows.Block340UpperMerge07Part0000Slice001.rows ++ EN.Certificate.ReplayResidualRows.Block340UpperMerge07Part0000Slice002.rows ++ EN.Certificate.ReplayResidualRows.Block340UpperMerge07Part0000Slice003.rows ++ EN.Certificate.ReplayResidualRows.Block340UpperMerge07Part0000Slice004.rows
 
 theorem rowsMatch : ReplayPlan338_345.slices schedule EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000.rows EN.Certificate.ReplayResidualRows.Block340UpperMerge04Part0004.rows = rows := by
-  have leftEnd : EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000.rows.drop 2117 = [] := List.drop_eq_nil_of_le (by decide +kernel)
+  have leftEnd : EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000.rows.drop 2117 = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheck338_345.add (PrefixCheck338_345.add (PrefixCheck338_345.add (PrefixCheck338_345.add EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000Slice000.prefixPageLength EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000Slice001.prefixPageLength) EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000Slice002.prefixPageLength) EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000Slice003.prefixPageLength) EN.Certificate.ReplayResidualRows.Block340UpperMerge06Part0000Slice004.prefixPageLength))
   have rightEnd : EN.Certificate.ReplayResidualRows.Block340UpperMerge04Part0004.rows.drop 185 = [] := List.drop_eq_nil_of_le (by decide +kernel)
   simp only [schedule, ReplayPlan338_345.slices, List.drop_drop, List.drop_zero, List.take_zero, Nat.reduceAdd,
     EN.Certificate.ReplayResidualRows.Block340UpperMerge07Part0000Slice000.checked,

@@ -2,7 +2,7 @@ module
 public import ENReplay.ReplayPlan338_345
 meta import ENReplay.ReplayLiteral
 meta import ENReplay.KernelRfl
-public import ENReplay.Coefficients.Block345UpperMerge00Part0080
+public import ENReplay.Coefficients.Block345UpperMerge00Part0070
 public import ENReplay.Coefficients.Block345UpperMerge00Part0091
 public import ENReplay.Coefficients.Block345UpperMerge00Part0095
 public import EN.Certificate.ReplayMergePageWindow

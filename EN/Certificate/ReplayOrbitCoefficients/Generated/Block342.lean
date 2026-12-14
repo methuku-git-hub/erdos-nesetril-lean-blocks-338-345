@@ -86,12 +86,23 @@ theorem orbitRowsOK : ∀ i : Fin 67, orbitRowOK i := by
   · exact orbitPart3
   · exact orbitPart4
 
+/-- Evaluate the second coordinate using the certified packed action images. -/
+def packedColumn (i j : Fin 302) : ℕ :=
+  (runPacked 302 9 packedImages (firstRoute i).2 (j.val, j.val)).2
+
+theorem packedColumn_eq (i j : Fin 302) :
+    packedColumn i j = (run actions (firstRoute i).2 (j, j)).2.val := by
+  have h := (runPacked_eq packedImages imageTable packedImages_eq (firstRoute i).2 j j).trans
+    (runNat_eq actions imageTable imageTable_eq (firstRoute i).2 (j, j))
+  exact congrArg Prod.snd h
+
 def packedRoute (i j : Fin 302) : ℕ :=
-  PackedOrbits.field (orbitCodes (firstRoute i).1.val) (run actions (firstRoute i).2 (j, j)).2.val
+  PackedOrbits.field (orbitCodes (firstRoute i).1.val) (packedColumn i j)
 
 theorem packedRoute_eq (i j : Fin 302) :
-    packedRoute i j = (upperRoute i j).representative :=
-  PackedOrbits.read_eq (orbitRowsOK (firstRoute i).1) _ (run actions (firstRoute i).2 (j, j)).2.isLt
+    packedRoute i j = (upperRoute i j).representative := by
+  rw [packedRoute, packedColumn_eq]
+  exact PackedOrbits.read_eq (orbitRowsOK (firstRoute i).1) _ (run actions (firstRoute i).2 (j, j)).2.isLt
 
 def orbit (i j : Fin 302) : ℕ :=
   if i ≤ j then packedRoute i j else packedRoute j i
