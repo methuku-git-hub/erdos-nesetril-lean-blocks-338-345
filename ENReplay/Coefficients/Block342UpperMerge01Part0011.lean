@@ -6,6 +6,8 @@ public import ENReplay.Coefficients.Block342UpperMerge00Part0020
 public import EN.Certificate.ReplayMergePageWindow
 public import ENReplay.Coefficients.Block342UpperMerge00Part0031
 
+public import ENReplay.PrefixCheck338_345
+
 @[expose] public section
 
 section
@@ -60,12 +62,9 @@ private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342U
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023.rows.drop 648).take 54) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023Slice001.rows).drop 136).take 54 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength0]
-  have hpage : 136 + 54 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023Slice001.rows) ([]) 512 136 54 hbefore hpage
+  have h := PrefixCheck338_345.one 136 54 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0011Slice002.rightWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0011Slice002.rightWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 theorem checked : ReplayPlan338_345.merge 110 1987109452517808701284703407384964850870152016726181827732
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0022.rows.drop 460).take 56) ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0023.rows.drop 648).take 54) = rows := by
@@ -161,12 +160,9 @@ private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block342Up
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026.rows.drop 639).take 71) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026Slice001.rows).drop 127).take 71 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength0]
-  have hpage : 127 + 71 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026Slice001.rows) ([]) 512 127 71 hbefore hpage
+  have h := PrefixCheck338_345.one 127 71 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0013Slice002.leftWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0013Slice002.leftWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 theorem checked : ReplayPlan338_345.merge 116 553741598321039002067887311763143397577866117889403125761
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0026.rows.drop 639).take 71) ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0027.rows.drop 506).take 45) = rows := by
@@ -329,12 +325,9 @@ private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block342Up
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030.rows.drop 721).take 12) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030Slice001.rows).drop 209).take 12 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength0]
-  have hpage : 209 + 12 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030Slice001.rows) ([]) 512 209 12 hbefore hpage
+  have h := PrefixCheck338_345.one 209 12 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0015Slice002.leftWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0015Slice002.leftWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice000.rows.length = 512 := by decide +kernel
 private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice001.rows.length = 230 := by decide +kernel
@@ -342,12 +335,9 @@ private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342U
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031.rows.drop 741).take 1) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice001.rows).drop 229).take 1 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength0]
-  have hpage : 229 + 1 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031Slice001.rows) ([]) 512 229 1 hbefore hpage
+  have h := PrefixCheck338_345.one 229 1 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0015Slice002.rightWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0015Slice002.rightWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 theorem checked : ReplayPlan338_345.merge 13 2
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0030.rows.drop 721).take 12) ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0031.rows.drop 741).take 1) = rows := by
@@ -443,12 +433,9 @@ private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block342Up
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032.rows.drop 662).take 73) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032Slice001.rows).drop 150).take 73 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength0]
-  have hpage : 150 + 73 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032Slice001.rows) ([]) 512 150 73 hbefore hpage
+  have h := PrefixCheck338_345.one 150 73 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0016Slice002.leftWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0016Slice002.leftWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice000.rows.length = 512 := by decide +kernel
 private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice001.rows.length = 327 := by decide +kernel
@@ -456,12 +443,9 @@ private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342U
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033.rows.drop 755).take 84) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice001.rows).drop 243).take 84 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength0]
-  have hpage : 243 + 84 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033Slice001.rows) ([]) 512 243 84 hbefore hpage
+  have h := PrefixCheck338_345.one 243 84 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0016Slice002.rightWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0016Slice002.rightWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 theorem checked : ReplayPlan338_345.merge 157 2378783092831623434328944087293890373215878690303036544084997200297
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0032.rows.drop 662).take 73) ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0033.rows.drop 755).take 84) = rows := by
@@ -557,12 +541,9 @@ private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block342Up
 private theorem leftWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034.rows.drop 770).take 72) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034Slice001.rows).drop 258).take 72 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength0]
-  have hpage : 258 + 72 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, leftWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034Slice001.rows) ([]) 512 258 72 hbefore hpage
+  have h := PrefixCheck338_345.one 258 72 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0017Slice002.leftWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0017Slice002.leftWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 private theorem rightWindowLength0 : EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice000.rows.length = 512 := by decide +kernel
 private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice001.rows.length = 194 := by decide +kernel
@@ -570,12 +551,9 @@ private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block342U
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035.rows.drop 651).take 55) =
       ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice001.rows).drop 139).take 55 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength0]
-  have hpage : 139 + 55 ≤ (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice000.rows) (EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035Slice001.rows) ([]) 512 139 55 hbefore hpage
+  have h := PrefixCheck338_345.one 139 55 EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0017Slice002.rightWindowLength0
+    EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0017Slice002.rightWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 theorem checked : ReplayPlan338_345.merge 127 62357395758749749213710136638499194748695353141568
     ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0034.rows.drop 770).take 72) ((EN.Certificate.ReplayResidualRows.Block342UpperMerge00Part0035.rows.drop 651).take 55) = rows := by

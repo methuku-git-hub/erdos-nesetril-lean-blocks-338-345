@@ -5,6 +5,8 @@ meta import ENReplay.KernelRfl
 public import ENReplay.Coefficients.Block338UpperMerge02Part0001
 public import EN.Certificate.ReplayMergePageWindow
 
+public import ENReplay.PrefixCheck338_345
+
 @[expose] public section
 
 section
@@ -59,12 +61,9 @@ private theorem rightWindowLength1 : EN.Certificate.ReplayResidualRows.Block338U
 private theorem rightWindow :
     ((EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005.rows.drop 668).take 135) =
       ((EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005Slice001.rows).drop 156).take 135 := by
-  have hbefore : (EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005Slice000.rows).length = 512 := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength0]
-  have hpage : 156 + 135 ≤ (EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005Slice001.rows).length := by
-    simp only [List.length_append, Nat.reduceAdd, rightWindowLength1] <;> decide
-  simpa only [EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005.rows, List.append_assoc, List.nil_append, List.append_nil, Nat.reduceAdd] using
-    replayTakeDrop_from_window (EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005Slice000.rows) (EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005Slice001.rows) ([]) 512 156 135 hbefore hpage
+  have h := PrefixCheck338_345.one 156 135 EN.Certificate.ReplayResidualRows.Block338UpperMerge04Part0002Slice002.rightWindowLength0
+    EN.Certificate.ReplayResidualRows.Block338UpperMerge04Part0002Slice002.rightWindowLength1 (by decide)
+  exact PrefixCheck338_345.finish h
 
 theorem checked : ReplayPlan338_345.merge 385 393231442215754802657639412072128951856405072258701059970231672466985722743724767460740769614376794853696558843844555666952093238399906497655535390758199151924556433773796188503420261831079330824911739221
     ((EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0004.rows.drop 478).take 250) ((EN.Certificate.ReplayResidualRows.Block338UpperMerge03Part0005.rows.drop 668).take 135) = rows := by
