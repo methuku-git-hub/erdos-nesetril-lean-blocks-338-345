@@ -92,7 +92,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "2881598278291 -50 73287
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 -- Residual merge page-window format v1
-private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Block342UpperMerge02Part0002Slice000.rows.length = 512 := by decide +kernel
+private theorem leftWindowLength0 : EN.Certificate.ReplayResidualRows.Block342UpperMerge02Part0002Slice000.rows.length = 512 := EN.Certificate.ReplayResidualRows.Block342UpperMerge01Part0005Slice000.windowLength
 private theorem leftWindowLength1 : EN.Certificate.ReplayResidualRows.Block342UpperMerge02Part0002Slice001.rows.length = 512 := by decide +kernel
 private theorem leftWindowLength2 : EN.Certificate.ReplayResidualRows.Block342UpperMerge02Part0002Slice002.rows.length = 441 := by decide +kernel
 
