@@ -336,6 +336,12 @@ set_option maxHeartbeats 80000000
 noncomputable def source : ReplayTerms := EN.Certificate.ReplayVerifiedBlock.Block338.terms
 noncomputable def rows : ReplayTerms := EN.Certificate.ReplayResidualRows.Block338UpperMerge07Part0000.rows
 
+/-- Extend a proved suffix once, without rewriting the prefixes above it. -/
+private theorem appendSuffix {whole left right tail : ReplayTerms}
+    (split : whole = left ++ right) (suffix : right = tail) :
+    whole = left ++ tail :=
+  split.trans (congrArg (fun xs => left ++ xs) suffix)
+
 theorem partition : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.terms = EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice 0 1 (by decide) ++
     (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice 1 1 (by decide) ++
     (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice 2 1 (by decide) ++
@@ -475,142 +481,142 @@ theorem partition : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock3
     (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice 136 1 (by decide))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
   rw [← EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_full]
   change EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice 0 137 (by decide) = _
-  rw [EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 0 1 136 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 1 1 135 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 2 1 134 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 3 1 133 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 4 1 132 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 5 1 131 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 6 1 130 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 7 1 129 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 8 1 128 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 9 1 127 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 10 1 126 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 11 1 125 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 12 1 124 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 13 1 123 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 14 1 122 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 15 1 121 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 16 1 120 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 17 1 119 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 18 1 118 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 19 1 117 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 20 1 116 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 21 1 115 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 22 1 114 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 23 1 113 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 24 1 112 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 25 1 111 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 26 1 110 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 27 1 109 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 28 1 108 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 29 1 107 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 30 1 106 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 31 1 105 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 32 1 104 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 33 1 103 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 34 1 102 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 35 1 101 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 36 1 100 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 37 1 99 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 38 1 98 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 39 1 97 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 40 1 96 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 41 1 95 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 42 1 94 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 43 1 93 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 44 1 92 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 45 1 91 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 46 1 90 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 47 1 89 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 48 1 88 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 49 1 87 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 50 1 86 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 51 1 85 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 52 1 84 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 53 1 83 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 54 1 82 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 55 1 81 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 56 1 80 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 57 1 79 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 58 1 78 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 59 1 77 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 60 1 76 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 61 1 75 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 62 1 74 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 63 1 73 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 64 1 72 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 65 1 71 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 66 1 70 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 67 1 69 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 68 1 68 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 69 1 67 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 70 1 66 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 71 1 65 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 72 1 64 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 73 1 63 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 74 1 62 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 75 1 61 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 76 1 60 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 77 1 59 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 78 1 58 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 79 1 57 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 80 1 56 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 81 1 55 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 82 1 54 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 83 1 53 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 84 1 52 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 85 1 51 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 86 1 50 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 87 1 49 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 88 1 48 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 89 1 47 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 90 1 46 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 91 1 45 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 92 1 44 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 93 1 43 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 94 1 42 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 95 1 41 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 96 1 40 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 97 1 39 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 98 1 38 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 99 1 37 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 100 1 36 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 101 1 35 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 102 1 34 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 103 1 33 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 104 1 32 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 105 1 31 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 106 1 30 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 107 1 29 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 108 1 28 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 109 1 27 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 110 1 26 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 111 1 25 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 112 1 24 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 113 1 23 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 114 1 22 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 115 1 21 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 116 1 20 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 117 1 19 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 118 1 18 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 119 1 17 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 120 1 16 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 121 1 15 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 122 1 14 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 123 1 13 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 124 1 12 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 125 1 11 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 126 1 10 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 127 1 9 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 128 1 8 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 129 1 7 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 130 1 6 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 131 1 5 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 132 1 4 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 133 1 3 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 134 1 2 (by decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 135 1 1 (by decide)]
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 0 1 136 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 1 1 135 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 2 1 134 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 3 1 133 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 4 1 132 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 5 1 131 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 6 1 130 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 7 1 129 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 8 1 128 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 9 1 127 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 10 1 126 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 11 1 125 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 12 1 124 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 13 1 123 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 14 1 122 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 15 1 121 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 16 1 120 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 17 1 119 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 18 1 118 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 19 1 117 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 20 1 116 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 21 1 115 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 22 1 114 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 23 1 113 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 24 1 112 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 25 1 111 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 26 1 110 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 27 1 109 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 28 1 108 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 29 1 107 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 30 1 106 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 31 1 105 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 32 1 104 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 33 1 103 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 34 1 102 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 35 1 101 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 36 1 100 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 37 1 99 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 38 1 98 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 39 1 97 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 40 1 96 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 41 1 95 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 42 1 94 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 43 1 93 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 44 1 92 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 45 1 91 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 46 1 90 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 47 1 89 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 48 1 88 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 49 1 87 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 50 1 86 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 51 1 85 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 52 1 84 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 53 1 83 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 54 1 82 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 55 1 81 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 56 1 80 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 57 1 79 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 58 1 78 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 59 1 77 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 60 1 76 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 61 1 75 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 62 1 74 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 63 1 73 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 64 1 72 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 65 1 71 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 66 1 70 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 67 1 69 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 68 1 68 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 69 1 67 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 70 1 66 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 71 1 65 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 72 1 64 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 73 1 63 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 74 1 62 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 75 1 61 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 76 1 60 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 77 1 59 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 78 1 58 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 79 1 57 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 80 1 56 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 81 1 55 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 82 1 54 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 83 1 53 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 84 1 52 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 85 1 51 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 86 1 50 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 87 1 49 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 88 1 48 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 89 1 47 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 90 1 46 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 91 1 45 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 92 1 44 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 93 1 43 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 94 1 42 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 95 1 41 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 96 1 40 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 97 1 39 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 98 1 38 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 99 1 37 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 100 1 36 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 101 1 35 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 102 1 34 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 103 1 33 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 104 1 32 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 105 1 31 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 106 1 30 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 107 1 29 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 108 1 28 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 109 1 27 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 110 1 26 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 111 1 25 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 112 1 24 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 113 1 23 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 114 1 22 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 115 1 21 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 116 1 20 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 117 1 19 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 118 1 18 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 119 1 17 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 120 1 16 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 121 1 15 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 122 1 14 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 123 1 13 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 124 1 12 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 125 1 11 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 126 1 10 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 127 1 9 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 128 1 8 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 129 1 7 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 130 1 6 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 131 1 5 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 132 1 4 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 133 1 3 (by decide)) ?_
+  refine appendSuffix (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 134 1 2 (by decide)) ?_
+  exact EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.termSlice_append 135 1 1 (by decide)
 
 theorem upperSourceEq : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock338.terms = EN.Certificate.ReplayResidualRows.Block338UpperMerge07Part0000.source := by
   simp (config := { maxSteps := 1000000 }) only
