@@ -6,7 +6,7 @@ public import ENReplay.Coefficients.Block345UpperMerge00Part0020
 public import EN.Certificate.ReplayMergePageWindow
 public import ENReplay.Coefficients.Block345UpperMerge00Part0035
 public import ENReplay.PrefixCheck338_345
-public import ENReplay.Coefficients.Block345UpperMerge00Part0054
+public import ENReplay.Coefficients.Block345UpperMerge00Part0095
 
 @[expose] public section
 
