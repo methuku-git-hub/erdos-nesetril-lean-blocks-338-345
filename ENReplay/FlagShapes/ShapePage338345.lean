@@ -15,8 +15,8 @@ structure Entry (block : CertificateBlock) (root : TypeKey) where
 
 def test {block : CertificateBlock} {root : TypeKey} (x : Entry block root) : Bool :=
   let marks := x.left.data.combine x.right.data
-  decide (block.flags[x.i.val].shape = x.template.left.shape ∧
-    block.flags[x.j.val].shape = x.template.right.shape) &&
+  decide (x.left.cachedShape = x.template.left.shape ∧
+    x.right.cachedShape = x.template.right.shape) &&
     PageWitness.moves (x.template.data.labels marks.1 marks.2) x.ws
 
 theorem test_eq {block : CertificateBlock} {root : TypeKey} (x : Entry block root) :

@@ -4,7 +4,7 @@ public import ENReplay.FlagShapes.Block342
 meta import ENReplay.KernelRfl
 public import EN.Certificate.ReplayRepresentativeBuilders
 public import EN.Certificate.ReplayFlagActions.Block342.Actions
-public import EN.Certificate.ReplayFlagActions.Block342.Targets
+public import EN.Certificate.ReplayFlagActions.Block342.ActionData
 public import EN.Certificate.ReplayGluingMaskMoves
 public import ENReplay.Batches.FlagBlock342MaskMovesPart.B0000
 public import ENReplay.Keys.P066
