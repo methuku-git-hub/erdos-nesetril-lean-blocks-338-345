@@ -1,6 +1,7 @@
 module
 
 public import EN.Certificate.ReplayRepresentativeBuilders
+public import ENReplay.DirectMarks
 
 @[expose] public section
 namespace EN.Certificate.ShapePage338345
@@ -17,13 +18,13 @@ def test {block : CertificateBlock} {root : TypeKey} (x : Entry block root) : Bo
   let marks := x.left.data.combine x.right.data
   decide (x.left.cachedShape = x.template.left.shape ∧
     x.right.cachedShape = x.template.right.shape) &&
-    PageWitness.moves (x.template.data.labels marks.1 marks.2) x.ws
+    DirectMarks.moves (x.template.data.labels marks.1 marks.2) x.ws
 
 theorem test_eq {block : CertificateBlock} {root : TypeKey} (x : Entry block root) :
     test x = checkedMarkGluingCellOK block root x.i x.j x.left x.right x.template x.ws
       (witnessKeys x.ws) := by
   apply Bool.eq_iff_iff.mpr
-  simp only [test, checkedMarkGluingCellOK, Bool.and_eq_true, decide_eq_true_eq, PageWitness.moves_iff]
+  simp only [test, checkedMarkGluingCellOK, Bool.and_eq_true, decide_eq_true_eq, DirectMarks.moves_eq, PageWitness.moves_iff]
 
 def assemble (block : CertificateBlock) (root : TypeKey)
     [Nonempty (Fin root.size)] (tree : (statusForest root.graph root.status).IsTree)
