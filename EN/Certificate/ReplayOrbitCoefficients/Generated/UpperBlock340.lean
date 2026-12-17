@@ -154,14 +154,60 @@ theorem readUpper_eq (i j : Fin 158) :
   unfold readUpper upperRoute routeAt
   split <;> apply readOrbit_eq
 
+/- Several rows use the same word of the action generators. Store its
+   image on each column once. The two checks below verify the row data
+   and all columns of each distinct word against the original action. -/
+def rowClass (i : Fin 158) : ℕ := packedImage 8 0x2929292828282727262726262524242423232223222221212120201e1f1f1d1b1b1c1a1a181919161617201f201e1f1d1b1c1b1a191a181916171614131315121011110d0c0b0c0b0f0e08070a090a09201f201f1e1d1c1b1b1a191a191817161614131513121110110d0c0b0f0e0c0b0a0908070a0915141313121111100f0e0d0c0b0c0b0a090a09080706050605060504030203020302010101000000 i.val
+
+def rowStart (i : Fin 158) : ℕ := packedImage 8 0x9b9b9b989898949492949292918e8e8e8a8a888a88888585854b4b494a4a4845454742424041413d3d3f4b4a4b494a4845474542414240413d3f3d26242427232021211d1a191a191f1e1413161516154b4a4b4a494847454542414241403f3d3d26242724232120211d1a191f1e1a1916151413161527262424232121201f1e1d1a191a191615161514130e0d0e0d0e0d0c070607060706030303000000 i.val
+
+def wordIndex (i : Fin 158) : Fin 6 :=
+  ⟨packedImage 3 0xa088448402211210445269349a4d34949a6926934d26aa4954ad4924ad4a40001048001012612612499092640180c000360360004a40048900a088 i.val % 6, Nat.mod_lt _ (by decide)⟩
+
+def actionWord (i : Fin 6) : List (Fin 2) :=
+  (if i.val < 3 then (if i.val < 1 then [] else (if i.val < 2 then [0, 0] else [0])) else (if i.val < 4 then [1] else (if i.val < 5 then [1, 0] else [0, 1])))
+
+def wordImages (i : Fin 6) : ℕ :=
+  (if i.val < 3 then (if i.val < 1 then 0x9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100 else (if i.val < 2 then 0x9b9d9c99989a969492979593918f8e908c8a888d8b898685874d4b494c4a4846454744424043413e3d3f83808482817f7d7c7e7a777b79787574763c393b3a38363537342f2e333231302b2a29282d2c716f7372706e6c6b6d68666a696764636526242725232120221d1a191f1e1c1b1615141318175f6261605e5c5b5d55545a5958575651504f4e53520e0d1211100f0c090807060b0a030504010002 else 0x9c9b9d989a99949793969295918e908f8a8d898c888b8587867173706f726e6b6d6c686a6766696365644b4a4d494c4845474642414440433d3f3e26252427232022211d1c1b1a191f1e14131817161584818380827f7c7e7d7b787a777974767562605f615e5b5d5c5a5756555459584f4e535251503a3c393b383537363130342f2e333229282d2c2b2a100f0e0d12110c07060b0a0908040305000201)) else (if i.val < 4 then 0x9d9b9c999a98969795949293918f908e8c8d8b8a888986878583848280817f7d7e7c7a7b7977787576744d4c4b494a4846474544434240413e3f3d3c3b393a383637353433322f2e31302b2a2d2c29287372716f706e6c6d6b6a6968666764656362615f605e5c5d5b5a595855545756515053524f4e27262425232122201f1e1d1a191c1b16151817141312110e0d100f0c09080b0a0706050304010200 else (if i.val < 5 then 0x9c9d9b9a989997949396959291908e8f8d8a898c8b88878586737170726f6e6d6b6c6a6867696665636484818382807f7e7c7d7b787a79777674756260615f5e5d5b5c5a57565958555453524f4e51504b4a4d4c494847454642414443403f3d3e26252724232220211d1c1b1f1e1a191817141316153a3c3b393837353631303433322f2e2d2c29282b2a100f12110e0d0c0b0a07060908040503020001 else 0x9b9c9d98999a949692979395918e8f908a8c888d898b8586874b4d494a4c4845464742444041433d3e3f716f7370726e6b6c6d68666a676963646526242527232021221d1a191c1b1f1e14131615181783808481827f7c7d7e7a777b78797475763c393a3b38353637342f2e3130333229282b2a2d2c5f6260615e5b5c5d55545a575659584f4e515053520e0d100f12110c070609080b0a030405000102)))
+
+theorem rowInfo : ∀ i : Fin 158, rowClass i = (firstRoute i).1.val ∧
+    rowStart i = (bases (firstRoute i).1).val ∧ actionWord (wordIndex i) = (firstRoute i).2 := by
+  decide +kernel
+
+theorem imageInfo : ∀ l : Fin 6, ∀ j : Fin 158,
+    packedImage 8 (wordImages l) j.val =
+      (runPacked 158 8 packedImages (actionWord l) (j.val, j.val)).2 % 158 := by
+  decide +kernel
+
+def wordAt (i j : Fin 158) : ℕ := packedImage 8 (wordImages (wordIndex i)) j.val
+
+theorem wordAt_eq (i j : Fin 158) : wordAt i j = (fastColumn i j).val := by
+  rw [wordAt, imageInfo, (rowInfo i).2.2]
+  rfl
+
+def cachedPair (i j : Fin 158) : ℕ :=
+  PackedOrbits.field (orbitCodes (rowClass i)) (wordAt i j - rowStart i)
+
+theorem cachedPair_eq (i j : Fin 158) :
+    cachedPair i j = readOrbit (firstRoute i).1 (fastColumn i j) := by
+  rw [cachedPair, (rowInfo i).1, (rowInfo i).2.1, wordAt_eq]
+  rfl
+
+def cachedRoute (i j : Fin 158) : ℕ :=
+  if rowStart i ≤ rowStart j then cachedPair i j else cachedPair j i
+
+theorem cachedRoute_eq (i j : Fin 158) : cachedRoute i j = readUpper i j := by
+  rw [cachedRoute, (rowInfo i).2.1, (rowInfo j).2.1, cachedPair_eq, cachedPair_eq]
+  rfl
+
 def orbit (i j : Fin 158) : ℕ :=
-  if i ≤ j then readUpper i j else readUpper j i
+  if i ≤ j then cachedRoute i j else cachedRoute j i
 
 theorem keys_eq (i j : Fin 158) :
     reflectUpperKeys ReplayVerifiedBlock.Block340.keys i j = orbitKeys (orbit i j) := by
   rw [orbitKeys_eq]
   change (if i ≤ j then ReplayVerifiedBlock.Block340.keys i j else ReplayVerifiedBlock.Block340.keys j i) = _
-  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte, readUpper_eq] <;> rfl
+  by_cases h : i ≤ j <;> simp only [orbit, h, ↓reduceIte, cachedRoute_eq, readUpper_eq] <;> rfl
 
 def routedSlice (start count : ℕ) (h : start + count ≤ 158) : List (ℕ × ℚ) :=
   orbitTermsSlice ReplaySquareRows.Block340.matrixQ orbit start count h
